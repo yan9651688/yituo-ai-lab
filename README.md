@@ -1,0 +1,29 @@
+# 易拓 AI 练习册
+
+用 6 道能自己核对的题，试试 AI 在真实工作里容易出错的地方。题目是虚构的，模型作答保留了原文。
+
+**[打开练习册](https://yan9651688.github.io/yituo-ai-lab/?src=github)**　·　[在易拓 AI 试一题](https://www.yituohub.si/playground?utm_source=github&utm_medium=readme&utm_campaign=practice&utm_content=examples)
+
+| 场景 | 先做一道 | 改一处，再试 | 输入与实测 |
+| --- | --- | --- | --- |
+| 群接龙 | [两盒改成三盒，要装几盒？](https://yan9651688.github.io/yituo-ai-lab/index.html?src=github) | [改成「再加」，另一单取消](https://yan9651688.github.io/yituo-ai-lab/more.html?src=github) | [原题](examples/order.md) · [变式](examples/repeat.md) |
+| Excel 对账 | [0007 和 7 能合并吗？](https://yan9651688.github.io/yituo-ai-lab/excel.html?src=github) | [右表两行相加刚好对上](https://yan9651688.github.io/yituo-ai-lab/check.html?src=github) | [原题](examples/office.md) · [变式](examples/office2.md) |
+| 客户改稿 | [上周拍了两套，用哪张？](https://yan9651688.github.io/yituo-ai-lab/reply.html?src=github) | [客户选定主图，又改口了](https://yan9651688.github.io/yituo-ai-lab/revise.html?src=github) | [原题](examples/creator.md) · [变式](examples/creator2.md) |
+
+## 最容易漏掉的一行
+
+小林要两盒原味，后来改成了三盒。阿青要两盒抹茶，后来减了一盒。小乔只说「照旧」。算出四盒，还需要在清单上单列小乔的订单，等确认后再装袋。
+
+这也是检查模型的一种办法。先想好哪些信息必须保留、哪些地方不能猜，再看它给出的结果是否经得起追问。
+
+## 怎么练
+
+打开任一题，选答案即可核对。页面本身无须登录，不请求模型。点「复制示例」能拿到完整提示词和样例，可在已有的 AI 工具里试。点「打开易拓」可进入网页对话，登录后粘贴，确认所选模型、账户余额和计费再发送。不同模型的结果可能有差异。
+
+示例输入只含虚构信息，六份作答来自 Codex CLI 的 `gpt-6.3-astra`。配图由 AI 生成。请用脱敏材料练习，对账、发货和对客户做承诺前请人工核对。
+
+## 一起练
+
+想把题发给同事，可以直接点「分享练习」。已有易拓邀请链接的用户也可以[制作邀请练习](https://yan9651688.github.io/yituo-ai-lab/partners.html)。分享时请说明邀请关系。接收方可去除邀请，普通练习不绑定邀请关系，注册归属以易拓记录为准。
+
+本项目由易拓 AI 制作，部分内容由 AI 辅助完成。无广告追踪脚本，无第三方分析组件。练习逻辑在浏览器本地运行，网站托管服务与外部链接目标会按各自规则处理正常访问日志。
