@@ -41,7 +41,7 @@
       const raw=field.value.trim();
       const match=raw.match(/^https:\/\/www\.yituohub\.si\/sign-up\?aff=([a-zA-Z0-9]{4})$/);
       if(raw&&!match)return;
-      if (![...routes,'river.html','jinling.html','ledger.html','retime.html'].includes(topic.value))return;
+      if (![...routes,'river.html','jinling.html','ledger.html','retime.html','qinhuai.html'].includes(topic.value))return;
       const target=new URL(topic.value,shareRoot);
       target.searchParams.set('src',match?'partner':source);
       if(match)target.hash='invite='+match[1];
@@ -82,7 +82,7 @@
   invitationLink.textContent='接受邀请注册';
   invitationLink.target='_blank';
   invitationLink.rel='noopener noreferrer';
-  const internal=[...document.querySelectorAll('[data-internal]')].map(a=>[a,a.getAttribute('href')]);
+  const internal=[...document.querySelectorAll('[data-internal]')].map(a=>[a,a.dataset.route||a.getAttribute('href')]);
   function syncInvitation() {
     const values=new URLSearchParams(location.hash.slice(1)).getAll('invite');
     if(values.length)sawInvitation=true;
@@ -97,6 +97,9 @@
       if(code)next.hash='invite='+code;
       a.href=next.href;
     });
+    const sourceNow=new URL(location.href).searchParams.get('src');
+    visit.searchParams.set('utm_source',!code&&(sourceNow==='share'||sawInvitation&&channel==='partner')?'share':channel);
+    $('#try').href=visit.href;
     invitationBox.hidden=!code;
     if(!code){
       invitationLink.removeAttribute('href');
@@ -122,14 +125,18 @@
     syncInvitation();
     alertUser('已去除邀请');
   };
-  $('#try').href=visit.href;
   const share=$('[data-share]');
   share.hidden=page==='cost'&&$('#app').hidden;
   share.onclick=()=>{
-    const url=new URL(['river','jinling','ledger','retime','cost'].includes(page)?page+'.html':routes[messages.indexOf(page)],shareRoot);
+    const url=new URL(['river','jinling','ledger','retime','cost','qinhuai'].includes(page)?page+'.html':routes[messages.indexOf(page)],shareRoot);
     url.searchParams.set('src','share');
-    copy(url.href,code?'普通分享，不含邀请':page==='jinling'?'已复制短片链接':page==='cost'?'只分享工具，不含用量':page==='ledger'?'分享链接不含你的表格':'已复制练习链接');
+    copy(url.href,code?'普通分享，不含邀请':['jinling','qinhuai'].includes(page)?'已复制短片链接':page==='cost'?'只分享工具，不含用量':page==='ledger'?'分享链接不含你的表格':'已复制练习链接');
   };
+  if(page==='qinhuai'){
+    $('#copy').hidden=false;
+    $('#copy').onclick=()=>copy($('#source').textContent,'已复制八音盒分镜');
+    return;
+  }
   if(page==='cost'){
     const quote=$('#copy');
     quote.onclick=()=>{

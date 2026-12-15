@@ -47,6 +47,16 @@
 
 这也是检查模型的一种办法。先想好哪些信息必须保留、哪些地方不能猜，再看它给出的结果是否经得起追问。
 
+## [秦淮雪 · 亲手改一段拉镜头](https://yan9651688.github.io/yituo-ai-lab/qinhuai.html?src=github)
+
+[![从一盏红灯退到拱桥外](img/qinhuai.webp)](https://yan9651688.github.io/yituo-ai-lab/qinhuai.html?src=github)
+
+盯着灯。你在哪一秒认出了全貌？按「看出来了」停住，再点「动手改镜头」。把第 8 秒的水平距离从 8.04 改到 9.60，右边的画面会提前来到原片约 8.8 秒的位置。
+
+[运镜函数](assets/qin-distance.mjs) · [画面说明](film/qinhuai.vtt) · [抖音原片](https://www.douyin.com/video/7719443759452245291)
+
+原片用 Swift 和 Metal 绘制三维场景，四段三次 Hermite 曲线控制相机的水平距离。预览按新距离反查原片时间，以每秒 10 张的抽帧进行对比，雪、波纹也一起变速。完整短片为每秒 30 帧。AI 辅助编程和编曲，纯器乐《第七盏灯》使用 [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) 的 CC0 乐器采样。
+
 ## [冬日金陵 · 听一段雪](https://yan9651688.github.io/yituo-ai-lab/jinling.html?src=github)
 
 [![冬日金陵](img/jinling-card.webp)](https://yan9651688.github.io/yituo-ai-lab/jinling.html?src=github)
@@ -74,6 +84,8 @@
 ## 一起练
 
 想把题发给同事，可以直接点「分享练习」。已有易拓邀请链接的用户也可以[制作邀请练习](https://yan9651688.github.io/yituo-ai-lab/partners.html)。也可选题并保存带二维码的海报，面向允许外链的场合。留空可做普通分享。填入自己的邀请链接后，海报会标示邀请人可能得到奖励。分享时请说明邀请关系。接收方可去除邀请，普通练习不绑定邀请关系，注册归属以易拓记录为准。
+
+用练习册做教程的作者可以先看[易拓官网](https://www.yituohub.si/)，再找[老颜同学](https://x.com/laoyantongxue)聊 API 中转合作。博主推广分成为 15%–25%，具体比例按推广量事先商定。只计直邀用户成功的人民币首充和续充，订阅与美元支付除外。
 
 本项目由易拓 AI 制作，部分内容由 AI 辅助完成。无广告追踪脚本，无第三方分析组件。练习逻辑在浏览器本地运行，网站托管服务与外部链接目标会按各自规则处理正常访问日志。
 

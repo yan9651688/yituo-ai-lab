@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'self'; style-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>秦淮雪 · 第几秒，你认出了全貌？ | 易拓 AI 练习册</title>
+<meta name="description" content="听一段纯器乐，看灯火倒映秦淮。猜出全貌时停一下，再亲手改一段拉镜头的速度。">
+<link rel="canonical" href="https://yan9651688.github.io/yituo-ai-lab/qinhuai.html">
+<link rel="icon" href="img/yituo.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="秦淮雪 · 第几秒，你认出了全貌？">
+<meta property="og:description" content="一盏灯，一个拉镜头。看完再动手改。">
+<meta property="og:url" content="https://yan9651688.github.io/yituo-ai-lab/qinhuai.html">
+<meta property="og:image" content="https://yan9651688.github.io/yituo-ai-lab/img/qinhuai.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="三维动画《秦淮雪》里的红灯、拱桥和塔。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="秦淮雪 · 第几秒，你认出了全貌？">
+<meta name="twitter:description" content="一盏灯，一个拉镜头。看完再动手改。">
+<meta name="twitter:image" content="https://yan9651688.github.io/yituo-ai-lab/img/qinhuai.jpg">
+<link rel="stylesheet" href="assets/guide.css">
+<link rel="stylesheet" href="assets/qinhuai.css">
+<script src="assets/lesson.js" defer></script>
+<script type="module" src="assets/qinhuai.mjs"></script>
+</head>
+<body data-page="qinhuai">
+<header>
+ <a class="brand" data-internal data-route="index.html"><img src="img/yituo.png" width="32" height="32" alt="">易拓 AI</a>
+ <div class="nav"><a data-route="jinling.html" data-internal>冬日金陵</a><button type="button" data-share hidden>分享短片</button></div>
+</header>
+<main>
+<article aria-labelledby="title">
+ <figure class="stage">
+  <video width="540" height="960" preload="none" playsinline controls aria-label="秦淮雪，纯器乐三维动画" poster="img/qin-lamp.webp">
+   <source src="film/qinhuai.mp4" type="video/mp4">
+   <track label="画面说明" kind="captions" srclang="zh" src="film/qinhuai.vtt">
+   <a href="film/qinhuai.mp4">打开短片</a>
+  </video>
+  <button type="button" id="start" aria-label="播放秦淮雪" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M5 3 Q5 1 7 2L18 9Q19.5 10 18 11L7 18Q5 19 5 17Z" fill="currentColor"/></svg><span>点灯</span></button>
+ </figure>
+ <section class="first">
+  <div class="intro"><h1 id="title">秦淮雪</h1><p class="hint">第几秒，你认出了全貌？</p></div>
+  <div id="controls" hidden>
+   <div class="player"><button id="go" type="button" class="primary">播放短片</button><button type="button" id="found" disabled>看出来了</button></div>
+   <p id="stamp" role="status">纯音乐《第七盏灯》 · 13 秒</p>
+   <div id="tape">
+    <div class="line"><label for="seek">拖动回看</label><output for="seek" id="clock" aria-live="off">0.00 秒</output></div>
+    <input type="range" id="seek" min="0" max="389" step="1" value="0" aria-label="逐帧回看">
+    <div class="marks"><button data-f="14">点灯</button><button data-f="87">过桥</button><button data-f="164">望塔</button><button data-f="345">看结尾</button></div>
+   </div>
+   <p id="retry-line" hidden role="alert">短片未能加载。<button type="button" id="retry" class="minor">重试</button>　<a class="minor" href="film/qinhuai.mp4">打开原片</a></p>
+   <div class="under"><button type="button" id="again">重新开始</button><button id="edit" aria-controls="work" aria-expanded="false">动手改镜头 ↓</button></div>
+  </div>
+  <p id="links-lost" class="note" hidden>链接未载入。<a class="minor" id="refresh-links" href="">重新加载</a></p>
+  <noscript><p>可直接播放短片。启用脚本可动手改镜头。<a class="minor" href="index.html?src=share">练习册</a></p></noscript>
+ </section>
+</article>
+<section id="work" aria-labelledby="edit-title" hidden>
+ <div class="pairs" aria-label="两组同一时刻的镜头" aria-busy="true">
+  <div class="pair"><canvas id="a" width="180" height="320" role="img" aria-label="原版镜头"></canvas><span>原版</span></div>
+  <div class="pair"><canvas id="b" width="180" height="320" role="img" aria-label="修改后镜头"></canvas><span>修改后</span></div>
+  <p id="buffer" role="status">载入预览…</p>
+  <p id="missing" hidden role="alert">预览未加载。<button id="retry-strip" class="minor">重试</button></p>
+ </div>
+ <div class="adjust">
+  <div class="line"><h2 id="edit-title">改镜头</h2><button type="button" class="minor" id="restore">还原</button></div>
+  <p class="hint">第 8 秒，镜头再退远一点？</p>
+  <div class="line read"><label for="distance">水平距离</label><output for="distance" id="amount">8.04</output></div>
+  <input type="range" min="700" max="960" value="804" step="1" id="distance">
+  <div class="line endpoints"><span>近</span><span>远</span></div>
+  <p id="comparison">与原版同一位置。</p>
+  <div class="playline"><button id="compare" class="primary" disabled>播放对比</button><span id="at" aria-live="off">8.0 秒</span></div>
+  <p class="note">对比用原片抽帧，雪花也会随镜头变速。</p>
+ </div>
+</section>
+<section id="method" aria-labelledby="method-title">
+ <div class="explain">
+  <h2 id="method-title">镜头拆解</h2>
+  <p>过桥时退得慢，让人看清灯。桥退到画面下沿，再拉开。最后留一拍，只看雪落。</p>
+  <details><summary>看运镜代码</summary>
+   <p>用四段三次曲线控制水平距离。前一段用 3 秒，后一段用 3.5 秒，两段交界处的切线也要按各自的秒数换算。</p>
+   <pre class="math"><code>// 第 8 秒的水平速度
+5.530 / 3   ≈ 1.843
+6.424 / 3.5 ≈ 1.835</code></pre>
+   <p>两侧速度很接近。把两段的切线都填成 5.53，后一段就会突然慢下来。</p>
+   <a class="minor" href="https://github.com/yan9651688/yituo-ai-lab/blob/main/assets/qin-distance.mjs" rel="noopener noreferrer" target="_blank">查看完整函数 ↗</a>
+  </details>
+ </div>
+ <div>
+  <h2>换个结尾</h2>
+  <details><summary>看分镜提示词</summary><pre id="source">设计一段 13 秒的三维拉镜头。第一眼只能看见一盏小灯，最终让人发现整条街都藏在一只八音盒里。灯始终在画面里。先写清哪个近景会从镜头边缘掠过，再写第 8 秒露出什么线索，最后 1.5 秒只让雪落下。只用器乐，无旁白。按时间写四行分镜，最后一行注明停住的时刻。只输出文字。</pre></details>
+  <div class="actions"><button class="primary" id="copy" hidden>复制提示词</button><a id="try" rel="noopener noreferrer" target="_blank" href="https://www.yituohub.si/playground">打开易拓 ↗</a></div>
+  <p class="note">登录后粘贴，生成文字按量计费。<a class="minor" data-internal data-route="cost.html">费用试算</a></p>
+  <p class="note" id="invite" hidden>含邀请，邀请人可能获奖励。<button id="remove" type="button">去除邀请</button></p>
+  <p class="note" id="author-link" hidden>广告 · <a class="minor" href="https://www.yituohub.si/sign-up?aff=6MYA" target="_blank" rel="sponsored nofollow noopener noreferrer">易拓邀请注册 ↗</a>　邀请人可能获奖励。</p>
+ </div>
+</section>
+<nav class="below" aria-label="相关作品"><a data-route="jinling.html" data-internal class="next">冬日金陵 ↗</a><a data-internal data-route="retime.html">校准字幕</a><a href="partners.html">制作海报</a><a href="https://www.douyin.com/video/7719443759452245291" target="_blank" rel="noopener noreferrer">抖音原片 ↗</a></nav>
+<footer>易拓 AI 自制推广 · AI 辅助编程和编曲，三维动画，非实拍。配乐《第七盏灯》使用 <a class="minor" href="https://github.com/sgossner/VSCO-2-CE" rel="noopener noreferrer" target="_blank">VSCO 2 CE</a> 乐器采样。</footer>
+</main>
+<div id="toast" role="status"></div>
+<dialog id="manual" aria-label="手动复制"><button id="close">关闭</button><h2>长按复制</h2><textarea rows="8" readonly aria-label="待复制内容"></textarea></dialog>
+</body>
+</html>
