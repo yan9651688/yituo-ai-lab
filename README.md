@@ -10,6 +10,21 @@
 | Excel 对账 | [0007 和 7 能合并吗？](https://yan9651688.github.io/yituo-ai-lab/excel.html?src=github) | [右表两行相加刚好对上](https://yan9651688.github.io/yituo-ai-lab/check.html?src=github) | [原题](examples/office.md) · [变式](examples/office2.md) |
 | 客户改稿 | [上周拍了两套，用哪张？](https://yan9651688.github.io/yituo-ai-lab/reply.html?src=github) | [客户选定主图，又改口了](https://yan9651688.github.io/yituo-ai-lab/revise.html?src=github) | [原题](examples/creator.md) · [变式](examples/creator2.md) |
 
+## [费用试算](https://yan9651688.github.io/yituo-ai-lab/cost.html?src=github)
+
+一次文本调用花多少钱？用固定的例子核对。2026 年 12 月 15 日，[钱包](https://www.yituohub.si/wallet)中人民币 29 元档到账 100 个站内额度。[模型广场](https://www.yituohub.si/pricing)选择标准单价、每百万 token。两页均需登录。
+
+下面是输入 10,000、输出 2,000 token 的试算。用量包含整段上下文。分组倍率已计入，普通文本示例不含缓存、长上下文或特殊模式。
+
+| 模型 | 分组 | 每百万输入额度 | 每百万输出额度 | 本例折合人民币 |
+| --- | --- | ---: | ---: | ---: |
+| gpt-6.2-sol | gpt-codex | 4 | 20 | 0.0232 元 |
+| gpt-6.3-astra | gpt-codex | 20 | 100 | 0.1160 元 |
+| claude-opus-5-5 | claude | 9.6 | 48 | 0.05568 元 |
+| claude-opus-4-8 | claude | 12 | 60 | 0.0696 元 |
+
+例如第一行，(10,000 × 4 + 2,000 × 20) ÷ 1,000,000 × 29 ÷ 100 = 0.0232 元。每档充值对应的额度不同。试算在浏览器完成，不调用模型。以上为指定日期的样例，实际以所用分组、充值档和账单为准。
+
 ## [两表核对](https://yan9651688.github.io/yituo-ai-lab/ledger.html?src=github)
 
 两张表都有 20 件，逐单看只有 0081 对上了。展开 0142，看看两行发货记录为什么要单列。支持粘贴两列脱敏数据，单号保留前导零。核对与导出 Excel 都在浏览器内完成。分享按钮只复制工具地址。AI 例题使用固定的虚构样表。

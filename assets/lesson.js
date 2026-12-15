@@ -75,7 +75,7 @@
   }
   const visit=new URL('/playground',origin);
   visit.search=new URLSearchParams({utm_source:channel,utm_medium:'workshop',utm_campaign:'practice',utm_content:page});
-  let code='', sawInvitation=false;
+  let code='', sawInvitation=['share','qr','partner'].includes(src);
   const invitationBox=$('#invite');
   const invitationLink=document.createElement('a');
   const divider=document.createTextNode(' · ');
@@ -92,7 +92,8 @@
     internal.forEach(([a,url])=>{
       const next=new URL(url,location.href);
       if (next.pathname.endsWith('/partners.html')) return;
-      if(known.has(src)) next.searchParams.set('src',channel);
+      if(sawInvitation&&!code) next.searchParams.set('src','share');
+      else if(known.has(src)) next.searchParams.set('src',channel);
       if(code)next.hash='invite='+code;
       a.href=next.href;
     });
@@ -116,18 +117,31 @@
   $('#remove').onclick=()=>{
     const no=new URL(location.href);
     no.hash='';
+    no.searchParams.set('src','share');
     history.replaceState(null,'',no.href);
     syncInvitation();
     alertUser('已去除邀请');
   };
   $('#try').href=visit.href;
   const share=$('[data-share]');
-  share.hidden=false;
+  share.hidden=page==='cost'&&$('#app').hidden;
   share.onclick=()=>{
-    const url=new URL(['river','jinling','ledger','retime'].includes(page)?page+'.html':routes[messages.indexOf(page)],shareRoot);
+    const url=new URL(['river','jinling','ledger','retime','cost'].includes(page)?page+'.html':routes[messages.indexOf(page)],shareRoot);
     url.searchParams.set('src','share');
-    copy(url.href,code?'普通分享，不含邀请':page==='jinling'?'已复制短片链接':page==='ledger'?'分享链接不含你的表格':'已复制练习链接');
+    copy(url.href,code?'普通分享，不含邀请':page==='jinling'?'已复制短片链接':page==='cost'?'只分享工具，不含用量':page==='ledger'?'分享链接不含你的表格':'已复制练习链接');
   };
+  if(page==='cost'){
+    const quote=$('#copy');
+    quote.onclick=()=>{
+      if(!quote.disabled&&quote.dataset.summary)copy(quote.dataset.summary,'已复制试算明细');
+    };
+    document.addEventListener('cost-ready',()=>{share.hidden=false},{once:true});
+    $('#retry').onclick=event=>{event.preventDefault();location.reload()};
+    document.getElementById('cost-script').addEventListener('error',()=>{
+      $('#wait').textContent='未能加载试算。';
+    });
+    return;
+  }
   if(page==='ledger'||page==='retime'){
     const button=$('#copy')
     button.hidden=false

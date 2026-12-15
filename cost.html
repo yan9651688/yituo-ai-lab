@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<title>一次 API 调用花多少钱？ · 易拓 AI 费用试算</title>
+<meta name="description" content="输入 token 数，用实际充值档位和模型分组试算一次文本调用约合多少人民币。免登录，不调用模型。">
+<link rel="canonical" href="https://yan9651688.github.io/yituo-ai-lab/cost.html"><link rel="icon" href="img/yituo.png">
+<meta property="og:title" content="易拓 AI · 一次 API 调用花多少钱？"><meta property="og:description" content="看清输入、输出各花多少。免登录试算。">
+<meta property="og:image" content="https://yan9651688.github.io/yituo-ai-lab/img/yituo.png">
+<link rel="stylesheet" href="assets/guide.css"><link rel="stylesheet" href="assets/cost.css">
+<script defer src="assets/lesson.js?v=20261215-cost"></script><script id="cost-script" type="module" src="assets/cost.mjs"></script>
+</head>
+<body data-page="cost">
+<header><a href="index.html" data-internal class="brand"><img src="img/yituo.png" width="34" height="34" alt="">易拓 AI</a>
+<div class="links"><a class="lab" href="index.html" data-internal>练习册</a><button data-share hidden>分享工具</button></div></header>
+<main>
+<p id="waiting" role="status"><span id="wait">加载试算中…</span>　<a class="minor" id="retry" href="">重新加载</a></p>
+<section class="calculator" id="app" hidden>
+ <section class="choose">
+  <div class="row"><h1>费用试算</h1><button type="button" id="reset">还原示例</button></div>
+  <p class="hint">一次文本调用，约合多少钱？</p>
+  <div class="inputs">
+   <label for="model">模型与分组<select id="model"></select></label>
+   <div class="two">
+    <label for="in">输入 token<input id="in" value="10000" type="text" inputmode="numeric" autocomplete="off" aria-describedby="error"></label>
+    <label for="out">输出 token<input id="out" value="2000" type="text" inputmode="numeric" autocomplete="off" aria-describedby="error"></label>
+   </div>
+   <label for="pack">充值档<select id="pack"></select></label>
+   <p id="error" role="alert" hidden></p>
+  </div>
+ </section>
+ <section class="right">
+  <div class="slip">
+   <div class="row stamp"><h2>预估单次</h2><time id="date" datetime="2026-12-15">2026.12.15 取价</time></div>
+   <output for="in out model pack" aria-live="polite" id="total">—</output>
+   <div class="rail" aria-hidden="true"><i id="part"></i></div>
+   <div class="row lines"><span>输入</span><b id="left">—</b></div>
+   <div class="row lines"><span>输出</span><b id="right">—</b></div>
+   <div class="row units"><span>站内额度</span><b id="credits">—</b></div>
+  </div>
+  <p class="note" id="scope">不含缓存和长上下文。实际以账单为准。</p>
+  <div class="actions"><button id="copy" type="button" class="primary">复制明细</button><a id="try" href="https://www.yituohub.si/playground" target="_blank" rel="noopener noreferrer">打开易拓 ↗</a></div>
+  <p class="note" id="invite" hidden>含邀请，邀请人可能获奖励。<button id="remove" type="button">去除邀请</button></p>
+  <p class="note" id="author-link" hidden>广告 · <a class="minor" href="https://www.yituohub.si/sign-up?aff=6MYA" rel="sponsored nofollow noopener noreferrer" target="_blank">易拓邀请注册 ↗</a>　邀请人可能获奖励。</p>
+ </section>
+</section>
+<noscript>启用脚本即可在本机试算。示例为 2026 年 12 月 15 日的价格。</noscript>
+<section class="lower">
+ <details id="how"><summary>怎么算的</summary>
+  <p id="explain"></p><p id="math"></p>
+  <p>使用分组单价，已含倍率。按充值档折算人民币，页面中的 $ 表示站内额度。明细四舍五入，总额用未舍入数计算。</p>
+  <p>仅估普通文本。每次完整输入按 1 至 200,000 token 试算，输出按 1 至 64,000 token 试算。这是本页范围，具体模型上限请查文档。</p>
+ </details>
+ <details id="start"><summary>第一次调用</summary>
+  <p>只想在网页提问，可以先看<a data-internal href="retime.html">字幕例题</a>。复制例题，打开易拓，登录后确认模型和余额，再粘贴发送。发送按用量计费。</p>
+  <p>接入客户端可看<a href="https://www.yituohub.si/guide" target="_blank" rel="noopener noreferrer">配置教程</a>。实际用量请查<a href="https://www.yituohub.si/usage-logs" target="_blank" rel="noopener noreferrer">调用记录</a>。</p>
+ </details>
+</section>
+<footer><span>仅在本机计算，不调用模型。</span><span>登录核对　<a target="_blank" rel="noopener noreferrer" href="https://www.yituohub.si/pricing">模型单价</a>　<a target="_blank" rel="noopener noreferrer" href="https://www.yituohub.si/wallet">充值档位</a></span></footer>
+</main><div id="toast" role="status"></div><dialog id="manual" aria-label="手动复制"><button id="close" type="button">关闭</button><h2>长按复制</h2><textarea rows="9" readonly aria-label="待复制内容"></textarea></dialog>
+</body></html>
