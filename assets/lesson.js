@@ -83,11 +83,27 @@
   invitationLink.target='_blank';
   invitationLink.rel='noopener noreferrer';
   const internal=[...document.querySelectorAll('[data-internal]')].map(a=>[a,a.dataset.route||a.getAttribute('href')]);
+  const clearCurrent = () => {
+    const clean=new URL(location.href);
+    clean.hash='';
+    clean.searchParams.set('src','share');
+    history.replaceState(history.state,'',clean.href);
+  };
+  // Respect a deliberate removal across history and bfcache restores in this tab.
+  const removedKey = value => 'lab:removed:' + value;
+  function isRemoved(value) {
+    try { return sessionStorage.getItem(removedKey(value))==='yes' }
+    catch { return false }
+  }
   function syncInvitation() {
     const values=new URLSearchParams(location.hash.slice(1)).getAll('invite');
     if(values.length)sawInvitation=true;
     code=values.length===1&&invitePattern.test(values[0])?values[0]:'';
     // No fallback to the author's link if the visitor arrived via someone else.
+    if(code && isRemoved(code)){
+      code='';
+      clearCurrent();
+    }
     if($('#author-link'))$('#author-link').hidden=sawInvitation;
     internal.forEach(([a,url])=>{
       const next=new URL(url,location.href);
@@ -118,20 +134,40 @@
   window.addEventListener('pageshow',syncInvitation);
   syncInvitation();
   $('#remove').onclick=()=>{
-    const no=new URL(location.href);
-    no.hash='';
-    no.searchParams.set('src','share');
-    history.replaceState(null,'',no.href);
+    if(!code)return;
+    let remembered=false;
+    try {
+      sessionStorage.setItem(removedKey(code),'yes');
+      remembered=true;
+    } catch {
+      // If the browser disallows storage, still strip this page and its links.
+    }
+    clearCurrent();
     syncInvitation();
-    alertUser('已去除邀请');
+    alertUser(remembered?'本标签页已去除该邀请':'已去除本页邀请');
   };
   const share=$('[data-share]');
   share.hidden=page==='cost'&&$('#app').hidden;
   share.onclick=()=>{
-    const url=new URL(['river','jinling','ledger','retime','cost','qinhuai'].includes(page)?page+'.html':routes[messages.indexOf(page)],shareRoot);
+    const url=new URL(['river','jinling','ledger','retime','cost','qinhuai','caption'].includes(page)?page+'.html':routes[messages.indexOf(page)],shareRoot);
     url.searchParams.set('src','share');
     copy(url.href,code?'普通分享，不含邀请':['jinling','qinhuai'].includes(page)?'已复制短片链接':page==='cost'?'只分享工具，不含用量':page==='ledger'?'分享链接不含你的表格':'已复制练习链接');
   };
+  if(page==='caption'){
+    const act=$('#copy');
+    act.hidden=false;
+    act.onclick=async()=>{
+      if(act.disabled)return;
+      act.disabled=true;
+      try{
+        if(await copy($('#source').textContent,'已复制，登录后粘贴到对话框')){
+          act.classList.remove('primary');
+          $('#try').classList.add('primary');
+        }
+      }finally{act.disabled=false}
+    };
+    return;
+  }
   if(page==='qinhuai'){
     $('#copy').hidden=false;
     $('#copy').onclick=()=>copy($('#source').textContent,'已复制八音盒分镜');
