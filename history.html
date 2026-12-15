@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Chat History Cost Calculator · Yituo AI</title>
+<meta name="description" content="See how many extra input tokens you send by repeating chat history. Compare one API call, a rolling window and a full thread. No account or API key needed.">
+<link rel="canonical" href="https://yan9651688.github.io/yituo-ai-lab/history.html">
+<link rel="icon" href="img/yituo.png">
+<meta property="og:title" content="What does chat history cost?">
+<meta property="og:description" content="Compare API costs for independent requests and a chat that remembers prior turns.">
+<link rel="stylesheet" href="assets/history.css">
+<script type="module" src="assets/history.mjs"></script>
+</head>
+<body>
+<header class="wrap">
+<a href="https://www.yituohub.si/" class="brand"><img src="img/yituo.png" width="31" height="31" alt="">Yituo AI</a>
+<nav><a href="turns.html" lang="zh-CN" hreflang="zh-CN">中文试算</a><a href="https://www.yituohub.si/pricing" target="_blank" rel="noopener noreferrer">View rates ↗</a></nav>
+</header>
+<main class="wrap">
+<div class="lead"><h1>Chat history cost</h1><p>How much does it cost to send the conversation again?</p></div>
+<section id="loading" class="panel" role="status">
+ <h2>Sample calculation</h2>
+ <p>Ten independent requests use 20,000 input tokens. Resending every previous turn uses 92,000.</p>
+ <p>Each request has 800 system tokens, a 1,200-token prompt and a 400-token reply.</p>
+ <p id="loadMessage">Enable JavaScript to adjust the example.</p><a href="history.html">Reload</a>
+</section>
+<div class="layout" id="tool" hidden>
+<section class="panel settings" aria-labelledby="settingTitle">
+ <div class="spread"><h2 id="settingTitle">Your workload</h2><button id="reset" class="text">Reset</button></div>
+ <a id="quick" href="#result"><span id="mini"></span><span>Details ↓</span></a>
+ <div class="slider">
+ <div class="spread"><label for="turns">Requests</label><output id="turnCount" for="turns">10</output></div>
+ <input type="range" min="1" max="20" value="10" step="1" id="turns">
+ <div class="spread"><button class="text" id="single">One call</button><span>20</span></div>
+ </div>
+ <div class="fields">
+ <fieldset>
+ <legend>Tokens per request</legend>
+ <div class="triple">
+ <label>System<input id="system" value="800" inputmode="numeric" autocomplete="off" aria-describedby="problem"></label>
+ <label>Prompt<input id="prompt" value="1200" inputmode="numeric" autocomplete="off" aria-describedby="problem"></label>
+ <label>Reply<input id="reply" value="400" inputmode="numeric" autocomplete="off" aria-describedby="problem"></label>
+ </div>
+ </fieldset>
+ <label>Prior turns to include<select id="window">
+ <option value="all">All prior turns</option><option value="1">Last turn</option><option value="3">Last 3 turns</option><option value="5">Last 5 turns</option>
+ </select></label>
+ <label>Rate card<select id="preset"></select></label>
+ <fieldset><legend id="units">Credits per million tokens</legend>
+ <div class="double"><label>Input<input id="rin" inputmode="decimal" aria-describedby="problem" autocomplete="off"></label>
+ <label>Output<input id="rout" inputmode="decimal" aria-describedby="problem" autocomplete="off"></label></div>
+ </fieldset>
+ </div>
+ <p class="note" id="source"></p><p role="alert" id="problem" hidden></p>
+</section>
+<section id="result" tabindex="-1" class="panel results" aria-label="Comparison">
+ <div class="spread resultTop"><h2>Repeated input</h2><button id="export" class="download" type="button">Save CSV</button></div>
+ <div id="blank" hidden><h3>Check your inputs</h3><p id="blankNote"></p></div>
+ <div id="summary">
+ <div class="headline" role="status"><strong id="extra">72,000</strong><span>extra tokens</span></div>
+ <p id="factor"></p>
+ <figure>
+ <figcaption class="legend"><span><i></i>System &amp; prompt</span><span><i></i>Prior turns</span></figcaption>
+ <div class="chart" id="chart" aria-hidden="true"></div>
+ <div class="spread ticks" aria-hidden="true"><span id="startLabel">1</span><span id="endLabel"></span></div>
+ <div class="spread breakdown"><label for="inspect" id="whichTurn">Request 10</label><output for="inspect" id="breakdown"></output></div>
+ <input type="range" aria-label="Inspect a request" step="1" min="1" value="10" max="10" id="inspect">
+ </figure>
+ <table><caption>Totals</caption>
+ <thead><tr><th scope="col">Across calls</th><th scope="col">Separate</th><th scope="col">With history</th></tr></thead>
+ <tbody><tr><th scope="row">Input tokens</th><td id="in0"></td><td id="in1"></td></tr>
+ <tr><th scope="row">Output tokens</th><td id="out0"></td><td id="out1"></td></tr>
+ <tr><th scope="row" id="costName">Credits</th><td id="price0"></td><td id="price1"></td></tr></tbody></table>
+ </div>
+ <details><summary>How it works</summary>
+ <p>Each turn is one prompt and one reply. A new request includes the system message once. It may also include earlier prompts and replies as input.</p>
+ <p id="worked"></p>
+ <p>Separate requests lose context. Use them for unrelated tasks. This estimate assumes fixed lengths, no caching, no tool calls and flat text rates. Actual bills may differ.</p>
+ <p>Worksheet limits are 20 requests, 200,000 input tokens per request and 64,000 tokens per reply. Model limits can vary.</p>
+ </details>
+</section>
+</div>
+<footer><span>Runs locally. No account or API key needed.</span><a href="https://www.yituohub.si/" target="_blank" rel="noopener noreferrer">Explore Yituo AI ↗</a></footer>
+</main>
+</body>
+</html>
