@@ -1,0 +1,37 @@
+body{--bg:#f6f6f4;--ink:#1b2935;--dim:#545e68;--tint:#e9ebed;--hair:#d5d9dc;--paper:#fff}
+article{grid-template-columns:1fr 1.1fr;gap:clamp(32px,4vw,80px);padding-block:28px}
+.cinema{align-self:center;position:relative;top:auto;margin:auto;aspect-ratio:9/16;width:min(100%,393px,41vh);border-radius:14px;background:#1c2734}
+.cinema video{display:block;width:100%;height:100%;color:white}
+.lesson{align-self:center;min-width:0;max-width:490px}
+h1{font:650 clamp(42px,4.6vw,64px)/1.15 'Songti SC','STSong','Noto Serif SC',serif;letter-spacing:.07em}
+#chapters{margin-top:22px}
+#chapters button{font-weight:480;min-height:42px}
+#chapters button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+.city{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--hair);margin-top:34px;padding-top:20px;font-weight:640}
+.city:has(select[hidden]){display:none}
+.city select{width:128px;max-width:60%;margin:0;border-radius:12px;min-height:42px;padding:6px 10px;cursor:pointer}
+#hook{margin:10px 0 0;font-size:17px}
+#broken a,#broken button,footer a{text-underline-offset:3px;text-decoration:underline}
+#broken{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.below{flex-wrap:wrap}
+@media(max-width:760px){
+ header{padding-top:12px;padding-bottom:8px;gap:6px}
+ article{display:flex;flex-direction:column;gap:12px;padding:14px 0 20px}
+ .cinema{float:none;width:clamp(180px,27svh,318px);max-width:100%;border-radius:12px}
+ .lesson{width:100%;display:flex;flex-direction:column}
+ h1{font-size:28px;text-align:center}
+ .hint{text-align:center;margin-top:3px;min-height:1.6em}
+ #chapters{margin-top:10px}
+ .city{margin-top:16px;padding-top:12px}
+ .city select{width:114px}
+ #hook{margin-top:5px;font-size:16px}
+ .lesson details{margin:4px 0 10px}
+ .lesson .note{margin-top:8px}
+ .below{gap:12px;justify-content:space-between}
+}
+@media(max-width:460px){.next{width:100%;justify-content:start}}
+@media(prefers-color-scheme:dark){body{--bg:#12181c;--ink:#f5f4f1;--dim:#b8c2cb;--tint:#2a3238;--hair:#41484f;--paper:#192128}}
+.cost,.lesson .note.cost{margin:0 0 12px}
+#chapters button:before{content:"";border-left:7px solid;border-top:5px solid transparent;border-bottom:5px solid transparent;opacity:.68}
+@media(max-width:760px){.cinema{width:clamp(170px,24svh,300px)}.lesson details{margin:3px 0 8px}#chapters button{gap:5px}.lesson .note.cost{margin:0 0 9px}}
+@media(max-width:355px){.note.cost{font-size:12px}.city{gap:8px}}

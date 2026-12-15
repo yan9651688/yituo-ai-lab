@@ -42,7 +42,7 @@
       const match=raw.match(/^https:\/\/www\.yituohub\.si\/sign-up\?aff=([a-zA-Z0-9]{4})$/);
       if(!match) { note.textContent='请使用易拓「邀请用户」里的完整链接。';field.focus();return }
       const file=$('#topic').value;
-      if (!routes.includes(file))return;
+      if (![...routes,'river.html','jinling.html'].includes(file))return;
       const target=new URL(file,shareRoot);
       target.searchParams.set('src','partner');
       target.hash='invite='+match[1];
@@ -86,25 +86,28 @@
   const share=$('[data-share]');
   share.hidden=false;
   share.onclick=()=>{
-    const url=new URL(page==='river'?'river.html':routes[messages.indexOf(page)],shareRoot);
+    const url=new URL(['river','jinling'].includes(page)?page+'.html':routes[messages.indexOf(page)],shareRoot);
     url.searchParams.set('src','share');
-    copy(url.href,code?'普通分享，不含邀请':'已复制练习链接');
+    copy(url.href,code?'普通分享，不含邀请':page==='jinling'?'已复制短片链接':'已复制练习链接');
   };
-  if(page==='river'){
+  if(page==='river'||page==='jinling'){
     const source=new URL($('#case').href);
     source.searchParams.set('utm_source',channel);
     source.searchParams.set('utm_campaign','practice');
     source.searchParams.set('utm_medium','workshop');
-    source.searchParams.set('utm_content','river');
+    source.searchParams.set('utm_content',page);
     $('#case').href=source.href;
     const copyArt=$('#copy');
+    const name=copyArt.textContent;
     copyArt.hidden=false;
-    let tid;
+    let tid, request=0;
+    document.addEventListener('sample-change',()=>{request++;clearTimeout(tid);copyArt.textContent=name;success.classList.remove('on')});
     copyArt.onclick=async()=>{
-      if(await copy($('#source').textContent,'已复制画法，登录易拓后粘贴')){
+      const current=++request;
+      if(await copy($('#source').textContent,'已复制，登录易拓后粘贴') && current===request){
         copyArt.textContent='已复制';
         clearTimeout(tid);
-        tid=setTimeout(()=>{copyArt.textContent='复制画法'},3000);
+        tid=setTimeout(()=>{copyArt.textContent=name},3000);
       }
     };
     return;
