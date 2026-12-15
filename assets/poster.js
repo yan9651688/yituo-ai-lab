@@ -2,6 +2,8 @@ import {matrix} from './vendor/qr.js'
 const $=s=>document.querySelector(s)
 const panel=$('#paper'),save=$('#save'),state=$('#poster-state'),poster=$('#art')
 const themes={
+ 'turns.html':['多轮用量','改十条文案，','旧对话算了几遍？','turns','#edf5ed','#0d343a','固定长度，无缓存，不截断。'],
+ 'audit.html':['单次查账','只问了句 7 × 8，','哪两笔算这次的？','audit','#fff5e8','#522819','模拟题，时段内该密钥仅供本次。'],
  'cost.html':['费用试算','输入量是输出量的 5 倍','为什么费用相同？','cost','#f6f3e9','#102442','普通文本，未计缓存和长上下文。'],
  'paper.html':['纸上金陵','一只纸燕，','撑开一座南京。','paper','#faf7ed','#093c3f','翻开书页，题上你的祝福。',.5,.41],
  'qinhuai.html':['秦淮雪','看着那盏灯，','第几秒认出全貌？','qinhuai','#f6f5ef','#14273c','试着改第 8 秒的拉镜头。',.5,.5],
@@ -91,6 +93,8 @@ function paint(t,url,photo,brand,lamp){
  }
  if(art==='cost'){
   costDiagram(c,sans,photo)
+ }else if(art==='audit'||art==='turns'){
+  photo.paintExample(c,sans,art)
  }else if(art==='cue'){
   frame(photo,60,y,474,523,fx,fy)
   frame(lamp,546,y,474,523,.5,.43)
@@ -105,10 +109,10 @@ function paint(t,url,photo,brand,lamp){
  }
  const invite=url.includes('#invite=')
  c.fillStyle=ink;c.globalAlpha=.24;c.fillRect(60,1095,960,2);c.globalAlpha=1
- type(art==='cost'?'扫码改数试算':art==='paper'?'扫码做明信片':art==='cue'?'扫码对齐这一秒':tag==='两表核对'?'扫码试对账':film?'扫码看拆解':'扫码试一题',60,1195,56,660,620,'left',sans)
+ type(art==='audit'?'扫码核对用量':art==='turns'?'扫码换个轮数':art==='cost'?'扫码改数试算':art==='paper'?'扫码做明信片':art==='cue'?'扫码对齐这一秒':tag==='两表核对'?'扫码试对账':film?'扫码看拆解':'扫码试一题',60,1195,56,660,620,'left',sans)
  type(detail,60,1273,36,530,620,'left',sans)
- type(invite?'含邀请，邀请人可能获奖励。':art==='paper'?'免登录存图，输入只留在本机。':'免登录看示例，易拓 AI 模型另计费。',60,1347,29,440,620,'left',sans)
- type(art==='cost'?'广告 · 易拓 AI 模型按量计费 · 以账单为准':['qinhuai','paper'].includes(art)?'广告 · 易拓 AI 自有推广 · AI 辅助三维动画':invite?'广告 · AI 生成画面 · 易拓 AI 模型另计费':'广告 · 易拓 AI 自有推广 · AI 生成画面',60,1396,24,440,620,'left',sans)
+ type(invite?'含邀请，邀请人可能获奖励。':['audit','turns'].includes(art)?'免费练习，无需登录。':art==='paper'?'免登录存图，输入只留在本机。':'免登录看示例，易拓 AI 模型另计费。',60,1347,29,440,620,'left',sans)
+ type(['cost','turns','audit'].includes(art)?'广告 · 易拓 AI 模型按量计费 · 以账单为准':['qinhuai','paper'].includes(art)?'广告 · 易拓 AI 自有推广 · AI 辅助三维动画':invite?'广告 · AI 生成画面 · 易拓 AI 模型另计费':'广告 · 易拓 AI 自有推广 · AI 生成画面',60,1396,24,440,620,'left',sans)
  const q=matrix(url),unit=Math.floor(320/(q.size+8)),total=(q.size+8)*unit
  const x0=1020-total,y0=1267-Math.floor(total/2)
  c.fillStyle='#fff';c.fillRect(x0,y0,total,total)
@@ -128,7 +132,7 @@ async function render({url,file}){
  panel.className='paper loading';panel.hidden=false;panel.setAttribute('aria-busy','true')
  try{
   const timing=t[3]==='cue'
-  const [img,logo,lamp]=await Promise.all([t[3]==='cost'?import('./cost-core.mjs'):load('img/'+t[3]+(timing?'.jpg':'.webp')),load('img/yituo.png'),timing?load('img/cue-lamp.jpg'):null])
+  const [img,logo,lamp]=await Promise.all([t[3]==='cost'?import('./cost-core.mjs'):['audit','turns'].includes(t[3])?import('./usage-poster.mjs'):load('img/'+t[3]+(timing?'.jpg':'.webp')),load('img/yituo.png'),timing?load('img/cue-lamp.jpg'):null])
   if(id!==count)return
   const out=paint(t,url,img,logo,lamp)
   const blob=await new Promise(resolve=>out.toBlob(resolve,'image/png'))
@@ -136,8 +140,9 @@ async function render({url,file}){
   if(id!==count)return
   ready={blob,name:t[0]+'-'+(url.includes('#invite=')?'含邀请':'普通分享')+'.png'}
   poster.getContext('2d').drawImage(out,0,0)
+  const diagram=['turns','audit'].includes(t[3])?img.label(t[3]):''
   const cost=t[3]==='cost'?'本例输出单价是输入的 5 倍，两项各花 0.04 额度，合计 0.08 站内额度。':''
-  poster.setAttribute('aria-label',t[0]+'，'+t[1]+t[2]+cost+(url.includes('#invite=')?'含邀请':'普通分享'))
+  poster.setAttribute('aria-label',t[0]+'，'+t[1]+t[2]+cost+diagram+(url.includes('#invite=')?'含邀请':'普通分享'))
   panel.setAttribute('aria-label','海报预览');panel.className='paper'
   save.disabled=false
  }catch{

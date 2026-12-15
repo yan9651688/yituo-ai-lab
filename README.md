@@ -12,7 +12,7 @@
 
 ## [单次查账](https://yan9651688.github.io/yituo-ai-lab/audit.html?src=github)
 
-给 Codex 换了接口，只问一句，为什么有两笔费用？[看 26 秒演示](https://yan9651688.github.io/yituo-ai-lab/audit.html#clip)，从四条模拟日志里勾出相关请求。例题假设这把密钥没有并发任务。还可以按行填写费用在本地相加，分享链接不会带走数值。
+给 Codex 换了接口，只问一句，为什么有两笔费用？[看 26 秒演示](https://yan9651688.github.io/yituo-ai-lab/audit.html#clip)，从四条模拟日志里勾出相关请求。例题假设该时段内，这把密钥只用于这次任务。还可以按行填写费用在本地相加，分享链接不会带走数值。
 
 [CC Switch 直连步骤](https://yan9651688.github.io/yituo-ai-lab/audit.html#setup) · [手册原文](https://github.com/farion1231/cc-switch/blob/main/docs/user-manual/zh/2-providers/2.2-switch.md) · [练习源码](assets/audit.js)
 
@@ -117,6 +117,8 @@ python3 -B -m unittest discover -s examples -p test_request_cost.py
 ## 一起练
 
 为什么输入量是输出量的 5 倍，费用却一样？[制作试算海报](https://yan9651688.github.io/yituo-ai-lab/partners.html?topic=cost)，扫码后可改用量，免登录试算。
+
+[多轮用量海报](https://yan9651688.github.io/yituo-ai-lab/partners.html?topic=turns)比较十轮输入。[单次查账海报](https://yan9651688.github.io/yituo-ai-lab/partners.html?topic=audit)给出四条模拟日志，扫码勾选和这次任务有关的费用。
 
 想把题发给同事，可以直接点「分享练习」。已有易拓邀请链接的用户也可以[制作邀请练习](https://yan9651688.github.io/yituo-ai-lab/partners.html)。也可选题并保存带二维码的海报，面向允许外链的场合。留空可做普通分享。填入自己的邀请链接后，海报会标示邀请人可能得到奖励。分享时请说明邀请关系。接收方可去除邀请。浏览器允许时，当前标签页会记住已去除的四位邀请码，后退也不会重新显示。禁用存储时只清除当前页面和后续链接。普通分享不带邀请码，注册归属以易拓记录为准。
 

@@ -37,12 +37,13 @@
   if (page==='partner') {
     const field=$('#invite-url'), note=$('#validation'), result=$('#generated');
     const clear=$('#clear'), button=$('#generate'), info=$('#privacy'), topic=$('#topic');
-    if(here.searchParams.get('topic')==='cost') topic.value='cost.html';
+    const requested=here.searchParams.get('topic');
+    if(['cost','turns','audit'].includes(requested))topic.value=requested+'.html';
     function link(source) {
       const raw=field.value.trim();
       const match=raw.match(/^https:\/\/www\.yituohub\.si\/sign-up\?aff=([a-zA-Z0-9]{4})$/);
       if(raw&&!match)return;
-      if (![...routes,'river.html','jinling.html','ledger.html','retime.html','qinhuai.html','paper.html','cost.html'].includes(topic.value))return;
+      if (![...routes,'river.html','jinling.html','ledger.html','retime.html','qinhuai.html','paper.html','cost.html','turns.html','audit.html'].includes(topic.value))return;
       const target=new URL(topic.value,shareRoot);
       target.searchParams.set('src',match?'partner':source);
       if(match)target.hash='invite='+match[1];
