@@ -105,10 +105,16 @@
   const share=$('[data-share]');
   share.hidden=false;
   share.onclick=()=>{
-    const url=new URL(['river','jinling'].includes(page)?page+'.html':routes[messages.indexOf(page)],shareRoot);
+    const url=new URL(['river','jinling','ledger'].includes(page)?page+'.html':routes[messages.indexOf(page)],shareRoot);
     url.searchParams.set('src','share');
-    copy(url.href,code?'普通分享，不含邀请':page==='jinling'?'已复制短片链接':'已复制练习链接');
+    copy(url.href,code?'普通分享，不含邀请':page==='jinling'?'已复制短片链接':page==='ledger'?'分享链接不含你的表格':'已复制练习链接');
   };
+  if(page==='ledger'){
+    const button=$('#copy')
+    button.hidden=false
+    button.onclick=()=>copy($('#source').textContent,'已复制虚构例题')
+    return
+  }
   if(page==='jinling'&&$('#author-link')){
     // A shared partner link always takes priority. Removing an invite never proposes a replacement.
     const inviteLink=$('#author-link');

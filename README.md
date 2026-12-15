@@ -10,6 +10,12 @@
 | Excel 对账 | [0007 和 7 能合并吗？](https://yan9651688.github.io/yituo-ai-lab/excel.html?src=github) | [右表两行相加刚好对上](https://yan9651688.github.io/yituo-ai-lab/check.html?src=github) | [原题](examples/office.md) · [变式](examples/office2.md) |
 | 客户改稿 | [上周拍了两套，用哪张？](https://yan9651688.github.io/yituo-ai-lab/reply.html?src=github) | [客户选定主图，又改口了](https://yan9651688.github.io/yituo-ai-lab/revise.html?src=github) | [原题](examples/creator.md) · [变式](examples/creator2.md) |
 
+## [两表核对](https://yan9651688.github.io/yituo-ai-lab/ledger.html?src=github)
+
+两张表都有 20 件，逐单看只有 0081 对上了。展开 0142，看看两行发货记录为什么要单列。支持粘贴两列脱敏数据，单号保留前导零。核对与导出 Excel 都在浏览器内完成。分享按钮只复制工具地址。AI 例题使用固定的虚构样表。
+
+[下载示例工作簿](examples/shipping.xlsx) · [复核 SQL](examples/shipping.sql) · [连接重复行的演示](https://blog.csdn.net/qq_41794285/article/details/172474747)
+
 ## 一篙入秋
 
 [![一篙入秋 · 切换远山、松峰、倒影与归舟](img/autumn.jpg)](https://yan9651688.github.io/yituo-ai-lab/river.html?src=github)
@@ -47,3 +53,5 @@
 本项目由易拓 AI 制作，部分内容由 AI 辅助完成。无广告追踪脚本，无第三方分析组件。练习逻辑在浏览器本地运行，网站托管服务与外部链接目标会按各自规则处理正常访问日志。
 
 海报在浏览器内绘制。二维码编码使用 [qrcode](https://github.com/soldair/node-qrcode) 及其依赖 dijkstrajs，许可声明随 [本地脚本](assets/vendor/qr.js) 附上。
+
+Excel 文件的本机打包使用 [fflate](https://github.com/101arrowz/fflate) · [MIT 许可](assets/vendor/fflate-LICENSE.txt)。
