@@ -10,6 +10,16 @@
 | Excel 对账 | [0007 和 7 能合并吗？](https://yan9651688.github.io/yituo-ai-lab/excel.html?src=github) | [右表两行相加刚好对上](https://yan9651688.github.io/yituo-ai-lab/check.html?src=github) | [原题](examples/office.md) · [变式](examples/office2.md) |
 | 客户改稿 | [上周拍了两套，用哪张？](https://yan9651688.github.io/yituo-ai-lab/reply.html?src=github) | [客户选定主图，又改口了](https://yan9651688.github.io/yituo-ai-lab/revise.html?src=github) | [原题](examples/creator.md) · [变式](examples/creator2.md) |
 
+## 一篙入秋
+
+[![一篙入秋 · 切换远山、松峰、倒影与归舟](img/autumn.jpg)](https://yan9651688.github.io/yituo-ai-lab/river.html?src=github)
+
+[拆开画面](https://yan9651688.github.io/yituo-ai-lab/river.html?src=github)　·　[看 24 秒短片](https://www.douyin.com/video/7719314125569985826)　·　[读绘制源码](assets/river.mjs)　·　[易拓 Astra 案例库](https://www.yituohub.si/astra?case=openshanshui-mountain-flight&utm_source=github&utm_campaign=practice&utm_content=river)
+
+试着关掉船和枝叶，单看倒影。水里的山被分成细横条，越靠近观众，横向移动越明显。重新加上船，就能看到船篙入水后的波纹。页面中的画法是一份精简练习，完整效果以绘制源码为准。
+
+本片由易拓 AI 制作，代码与声音由 AI 辅助生成。灵感来自 [DerekNee 分享的案例](https://x.com/DerekNee/status/2131346725185175783)，未复用原视频、配乐或 OpenShanshui 的代码。
+
 ## 最容易漏掉的一行
 
 小林要两盒原味，后来改成了三盒。阿青要两盒抹茶，后来减了一盒。小乔只说「照旧」。算出四盒，还需要在清单上单列小乔的订单，等确认后再装袋。

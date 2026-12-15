@@ -83,6 +83,32 @@
     };
   }
   $('#try').href=visit.href;
+  const share=$('[data-share]');
+  share.hidden=false;
+  share.onclick=()=>{
+    const url=new URL(page==='river'?'river.html':routes[messages.indexOf(page)],shareRoot);
+    url.searchParams.set('src','share');
+    copy(url.href,code?'普通分享，不含邀请':'已复制练习链接');
+  };
+  if(page==='river'){
+    const source=new URL($('#case').href);
+    source.searchParams.set('utm_source',channel);
+    source.searchParams.set('utm_campaign','practice');
+    source.searchParams.set('utm_medium','workshop');
+    source.searchParams.set('utm_content','river');
+    $('#case').href=source.href;
+    const copyArt=$('#copy');
+    copyArt.hidden=false;
+    let tid;
+    copyArt.onclick=async()=>{
+      if(await copy($('#source').textContent,'已复制画法，登录易拓后粘贴')){
+        copyArt.textContent='已复制';
+        clearTimeout(tid);
+        tid=setTimeout(()=>{copyArt.textContent='复制画法'},3000);
+      }
+    };
+    return;
+  }
   $('#sample').href='https://github.com/yan9651688/yituo-ai-lab/blob/main/examples/'+page+'.md';
   const section=$('.quiz');
   const buttons=Array.from(section.querySelectorAll('[data-choice]'));
@@ -102,13 +128,6 @@
     $('.answer').hidden=old;
     $('#judgment').textContent=old?'':ok?'答对了':'再核对';
   });
-  const share=$('[data-share]');
-  share.hidden=false;
-  share.onclick=()=>{
-    const url=new URL(routes[messages.indexOf(page)],shareRoot);
-    url.searchParams.set('src','share');
-    copy(url.href,code?'普通分享，不含邀请':'已复制练习链接');
-  };
   const copyBtn=$('#copy');copyBtn.hidden=false;
   let reset;
   copyBtn.onclick=async()=>{
