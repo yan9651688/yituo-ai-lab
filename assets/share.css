@@ -1,0 +1,13 @@
+main{max-width:948px}
+article{grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,92px);padding-block:36px}
+section{min-width:0;align-self:center}
+figure{aspect-ratio:9/16;position:relative;top:auto;align-self:center;max-width:100%;width:min(100%,38vh);margin:auto;border-radius:12px;box-shadow:var(--shadow)}
+video{width:100%;height:100%;display:block}
+h1{font:650 clamp(38px,4.4vw,56px)/1.2 "Songti SC",STSong,"Noto Serif SC",serif;letter-spacing:.07em}
+#caption{white-space:pre-line;overflow-wrap:anywhere;font-size:16px;line-height:1.65;margin:25px 0 24px;padding:20px 0;border-top:1px solid var(--hair);user-select:all}
+.bar{display:flex;align-items:center;gap:23px;margin-top:17px;border-top:1px solid var(--hair);padding-top:14px;font-size:16px;font-weight:560}
+.bar button,.bar a{min-height:40px}
+#note{font-size:14px;color:var(--dim);min-height:24px}
+button:disabled{color:var(--dim);cursor:wait}
+@media(max-width:760px){article{display:block;padding:21px 0 36px}article figure{float:right;width:min(22vw,84px);margin:0 0 4px 10px;border-radius:7px}section{width:100%}h1{font-size:32px;letter-spacing:.03em}.hint{font-size:14px}#caption{margin:13px 0 18px;border:0;line-height:1.6;font-size:15px;padding:8px 0}.actions{clear:both}.bar{margin-top:14px;padding-top:8px}.bar button,.bar a{min-height:44px}}
+@media(prefers-color-scheme:dark){body{background:#141a1d}}
