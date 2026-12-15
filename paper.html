@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="assets/paper.css">
 <script defer src="assets/lesson.js"></script>
 <script type="module" src="assets/paper.mjs"></script>
+<link rel="stylesheet" href="assets/chat-help.css">
 </head>
 <body data-page="paper">
 <header>
@@ -79,10 +80,15 @@
   </details>
  </div>
  <div class="try">
-  <p>登录易拓后粘贴，发送按量计费。</p>
+  <p>登录后选模型，粘贴发送。按量计费。</p>
   <div class="actions"><button type="button" id="copy" class="flat" hidden>复制原题</button><a id="try" class="primary" href="https://www.yituohub.si/playground" target="_blank" rel="noopener noreferrer">打开易拓 ↗</a></div>
-  <p class="note"><a data-internal data-route="cost.html" href="cost.html?src=share" class="line">试算费用</a>　无需自建密钥</p>
-  <p class="note" id="invite" hidden>含邀请，邀请人可能获奖励。<button id="remove" type="button">去除邀请</button></p>
+  <p class="note"><a data-internal data-route="cost.html" href="cost.html?src=share" class="line">试算费用</a></p>
+  <details class="chat-help">
+<summary><span>无需自建密钥。</span><span>对话帮助</span></summary>
+<div class="chat-help-body"><div><a href="https://www.yituohub.si/wallet" target="_blank" rel="noopener noreferrer">查余额</a><a href="https://www.yituohub.si/pricing" target="_blank" rel="noopener noreferrer">看单价</a></div>
+<span>没收到回复？先<a href="https://www.yituohub.si/usage-logs" target="_blank" rel="noopener noreferrer">查使用日志</a>，避免重复发送。</span></div>
+</details>
+<p class="note" id="invite" hidden>含邀请，邀请人可能获奖励。<button id="remove" type="button">去除邀请</button></p>
   <p class="note" id="author-link" hidden>广告 · <a class="line" href="https://www.yituohub.si/sign-up?aff=6MYA" rel="sponsored nofollow noopener noreferrer" target="_blank">易拓邀请注册 ↗</a>　邀请人可能获奖励。</p>
  </div>
 </section>

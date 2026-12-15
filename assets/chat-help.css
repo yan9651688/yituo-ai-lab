@@ -1,0 +1,36 @@
+/* First-use help. Keyboard and no-script operation use native details. */
+.chat-help{margin:6px 0 0;padding:0;border:0;min-width:0;max-width:100%}
+.chat-help>summary{
+  display:flex;gap:4px 12px;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  width:100%;min-height:44px;max-width:100%;font:inherit;font-size:13px;line-height:1.5;
+  padding:0;list-style:none;cursor:pointer;touch-action:manipulation;color:var(--dim)
+}
+.chat-help>summary::-webkit-details-marker{display:none}
+.chat-help>summary span:last-child{
+  color:var(--ink);display:inline-flex;gap:8px;align-items:center;min-height:40px;
+  margin-left:auto;font-weight:570;padding-inline:2px 4px
+}
+.chat-help>summary span:last-child::after{
+  content:"";width:6px;height:6px;border-right:1.5px solid currentColor;
+  border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)
+}
+.chat-help[open]>summary span:last-child::after{transform:translateY(1px) rotate(225deg)}
+.chat-help .chat-help-body{
+  padding:12px 14px;margin:0 0 8px;border:1px solid var(--hair,var(--rule));border-radius:12px;
+  font-size:14px;line-height:1.65;text-align:left;color:var(--ink)
+}
+.chat-help .chat-help-body>span{display:block}
+.chat-help .chat-help-body>div{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.chat-help .chat-help-body a{
+  color:inherit;text-decoration:underline;text-underline-offset:4px;
+  text-decoration-thickness:1px;text-decoration-color:currentColor;font-weight:560;
+  position:relative;white-space:nowrap
+}
+.chat-help .chat-help-body>div a{display:inline-flex;align-items:center;min-height:42px}
+.chat-help .chat-help-body>span a{display:inline;padding:6px 2px}
+.chat-help :is(summary,a):focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:4px}
+@media(prefers-reduced-motion:no-preference){
+  .chat-help>summary span:last-child::after{transition:transform .16s cubic-bezier(.23,1,.32,1)}
+  .chat-help[open] .chat-help-body{animation:help-in .16s cubic-bezier(.23,1,.32,1)}
+  @keyframes help-in{from{opacity:.45;transform:translateY(-3px)}}
+}

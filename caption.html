@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="assets/caption.css">
 <script src="assets/lesson.js?v=caption1" defer></script>
 <script src="assets/caption.js" defer></script>
+<link rel="stylesheet" href="assets/chat-help.css">
 </head>
 <body data-page="caption">
 <header>
@@ -65,8 +66,12 @@
     <button type="button" id="copy" class="primary" hidden>复制原题</button>
     <a id="try" href="https://www.yituohub.si/playground?utm_source=lab&amp;utm_medium=workshop&amp;utm_campaign=practice&amp;utm_content=caption" rel="noopener noreferrer" target="_blank">去易拓对话 <span aria-hidden="true">↗</span></a>
    </div>
-   <p class="note">登录后粘贴，无需自建密钥。</p>
-   <p class="note" id="invite" hidden>邀请人可能获奖励。<button id="remove" type="button">去除邀请</button></p>
+      <details class="chat-help">
+<summary><span>登录后选模型，粘贴发送。</span><span>对话帮助</span></summary>
+<div class="chat-help-body"><span>网页对话无需自建密钥。</span><div><a href="https://www.yituohub.si/wallet" target="_blank" rel="noopener noreferrer">查余额</a><a href="https://www.yituohub.si/pricing" target="_blank" rel="noopener noreferrer">看单价</a></div>
+<span>没收到回复？先<a href="https://www.yituohub.si/usage-logs" target="_blank" rel="noopener noreferrer">查使用日志</a>，避免重复发送。</span></div>
+</details>
+<p class="note" id="invite" hidden>邀请人可能获奖励。<button id="remove" type="button">去除邀请</button></p>
    <p class="note" id="author-link" hidden>广告 · <a class="minor" href="https://www.yituohub.si/sign-up?aff=6MYA" target="_blank" rel="sponsored nofollow noopener noreferrer">邀请注册</a>　邀请人可能获奖励。</p>
   </section>
  </article>
