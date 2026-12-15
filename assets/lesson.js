@@ -183,7 +183,7 @@
   const share=$('[data-share]');
   share.hidden=['cost','turns'].includes(page)&&$('#app').hidden;
   share.onclick=()=>{
-    const url=new URL(['river','jinling','ledger','retime','cost','qinhuai','caption','paper','turns'].includes(page)?page+'.html':routes[messages.indexOf(page)],shareRoot);
+    const url=new URL(['river','jinling','ledger','retime','cost','qinhuai','caption','paper','turns','audit'].includes(page)?page+'.html':routes[messages.indexOf(page)],shareRoot);
     url.searchParams.set('src','share');
     copy(url.href,code?'普通分享，不含邀请':page==='paper'?'已复制链接，不含题字':['jinling','qinhuai'].includes(page)?'已复制短片链接':['cost','turns'].includes(page)?'只分享工具，不含用量':page==='ledger'?'分享链接不含你的表格':'已复制练习链接');
   };
@@ -200,6 +200,12 @@
         }
       }finally{act.disabled=false}
     };
+    return;
+  }
+  if(page==='audit'){
+    $('#reload').onclick=event=>{event.preventDefault();location.reload()};
+    $('#copy').hidden=false;
+    $('#copy').onclick=()=>copy($('#source').textContent,'已复制当前练习题');
     return;
   }
   if(page==='paper'){

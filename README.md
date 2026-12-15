@@ -10,6 +10,12 @@
 | Excel 对账 | [0007 和 7 能合并吗？](https://yan9651688.github.io/yituo-ai-lab/excel.html?src=github) | [右表两行相加刚好对上](https://yan9651688.github.io/yituo-ai-lab/check.html?src=github) | [原题](examples/office.md) · [变式](examples/office2.md) |
 | 客户改稿 | [上周拍了两套，用哪张？](https://yan9651688.github.io/yituo-ai-lab/reply.html?src=github) | [客户选定主图，又改口了](https://yan9651688.github.io/yituo-ai-lab/revise.html?src=github) | [原题](examples/creator.md) · [变式](examples/creator2.md) |
 
+## [单次查账](https://yan9651688.github.io/yituo-ai-lab/audit.html?src=github)
+
+给 Codex 换了接口，只问一句，为什么有两笔费用？[看 26 秒演示](https://yan9651688.github.io/yituo-ai-lab/audit.html#clip)，从四条模拟日志里勾出相关请求。例题假设这把密钥没有并发任务。还可以按行填写费用在本地相加，分享链接不会带走数值。
+
+[CC Switch 直连步骤](https://yan9651688.github.io/yituo-ai-lab/audit.html#setup) · [手册原文](https://github.com/farion1231/cc-switch/blob/main/docs/user-manual/zh/2-providers/2.2-switch.md) · [练习源码](assets/audit.js)
+
 ## [费用试算](https://yan9651688.github.io/yituo-ai-lab/cost.html?src=github)
 
 [多轮用量](https://yan9651688.github.io/yituo-ai-lab/turns.html?src=github) · 改十条独立文案，每次都发回全部问答，会多传多少 token？拖动条数，看末轮输入中的三部分和累计预估。仅模拟无缓存、固定长度的普通文本，实际以账单为准。
