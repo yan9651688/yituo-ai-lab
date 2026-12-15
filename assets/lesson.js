@@ -79,9 +79,14 @@
   const invitationBox=$('#invite');
   const invitationLink=document.createElement('a');
   const divider=document.createTextNode(' · ');
-  invitationLink.textContent='接受邀请注册';
+  invitationLink.textContent='邀请注册';
+  for (const part of invitationBox.childNodes) {
+    if(part.nodeType===Node.TEXT_NODE && part.textContent.includes('邀请人可能')) {
+      part.textContent='邀请人可能获奖励。';
+    }
+  }
   invitationLink.target='_blank';
-  invitationLink.rel='noopener noreferrer';
+  invitationLink.rel='sponsored nofollow noopener noreferrer';
   const internal=[...document.querySelectorAll('[data-internal]')].map(a=>[a,a.dataset.route||a.getAttribute('href')]);
   const clearCurrent = () => {
     const clean=new URL(location.href);
@@ -95,6 +100,32 @@
     try { return sessionStorage.getItem(removedKey(value))==='yes' }
     catch { return false }
   }
+  // This dated verification applies only to the operator's own invitation.
+  const datedCode = '6MYA';
+  const authorLink = $('#author-link');
+  const giftNote = document.createElement('p');
+  giftNote.id = 'credit-note';
+  giftNote.className = 'note';
+  const rules = document.createElement('a');
+  rules.className = 'minor line';
+  rules.target = '_blank';
+  rules.rel = 'noopener noreferrer';
+  rules.href = 'https://github.com/yan9651688/yituo-ai-lab/blob/main/examples/credits.md';
+  rules.textContent = '核对赠额';
+  const label = document.createTextNode('');
+  giftNote.append(label,'新注册并绑定可获 2 个站内额度。北京时间每天限前 100 份，以到账为准。',rules);
+  function showCreditNote() {
+    giftNote.remove();
+    const anchor = code === datedCode ? invitationBox : authorLink;
+    if(!anchor || anchor.hidden) return;
+    const live = anchor.querySelector('a[href]');
+    if(!live) return;
+    const target = new URL(live.href);
+    if(target.origin !== origin || target.pathname !== '/sign-up' ||
+       target.searchParams.get('aff') !== datedCode || target.searchParams.getAll('aff').length !== 1) return;
+    label.data = anchor===invitationBox ? '广告 · ' : '';
+    anchor.after(giftNote);
+  }
   function syncInvitation() {
     const values=new URLSearchParams(location.hash.slice(1)).getAll('invite');
     if(values.length)sawInvitation=true;
@@ -104,7 +135,7 @@
       code='';
       clearCurrent();
     }
-    if($('#author-link'))$('#author-link').hidden=sawInvitation;
+    if(authorLink)authorLink.hidden=sawInvitation || isRemoved(datedCode);
     internal.forEach(([a,url])=>{
       const next=new URL(url,location.href);
       if (next.pathname.endsWith('/partners.html')) return;
@@ -121,6 +152,7 @@
       invitationLink.removeAttribute('href');
       invitationLink.remove();
       divider.remove();
+      showCreditNote();
       return;
     }
     // Do not set an affiliate code on page view. Only pass it on an explicit invitation sign-up.
@@ -129,6 +161,7 @@
     reg.searchParams.set('redirect',visit.pathname+visit.search);
     invitationLink.href=reg.href;
     if(!invitationLink.isConnected)invitationBox.prepend(invitationLink,divider);
+    showCreditNote();
   }
   window.addEventListener('hashchange',syncInvitation);
   window.addEventListener('pageshow',syncInvitation);
