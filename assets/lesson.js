@@ -38,12 +38,36 @@
     const field=$('#invite-url'), note=$('#validation'), result=$('#generated');
     const clear=$('#clear'), button=$('#generate'), info=$('#privacy'), topic=$('#topic');
     const requested=here.searchParams.get('topic');
-    if(['cost','turns','audit'].includes(requested))topic.value=requested+'.html';
+    if(['cost','turns','audit','cache'].includes(requested))topic.value=requested+'.html';
+    const films={
+      'cache.html':{name:'金陵雪夜',id:'cache',duration:'24 秒',size:['9.2','13.9']},
+      'audit.html':{name:'只问了一句',id:'audit',duration:'26 秒',size:['9.0','9.6']}
+    };
+    const downloads=$('#film-pick');
+    function selectFilm(){
+      if(!downloads)return;
+      const film=films[topic.value];
+      downloads.hidden=!film;
+      if(!film){downloads.open=false;return}
+      if(downloads.dataset.for===film.id)return;
+      downloads.open=false;
+      downloads.dataset.for=film.id;
+      $('#film-name').textContent=film.name;
+      $('#film-time').textContent=film.duration+' · 纯配乐';
+      $('#film-preview').href=film.id+'.html?src=share#clip';
+      $('#film-preview').setAttribute('aria-label','预览'+film.name+'，新标签打开');
+      ['横屏','竖屏'].forEach((shape,i)=>{
+        const anchor=i?$('#film-tall'):$('#film-wide');
+        anchor.href='film/'+film.id+(i?'-tall':'')+'.mp4';
+        anchor.download=film.name+'-'+shape+'.mp4';
+        anchor.querySelector('span').textContent=film.size[i]+' MB';
+      });
+    }
     function link(source) {
       const raw=field.value.trim();
       const match=raw.match(/^https:\/\/www\.yituohub\.si\/sign-up\?aff=([a-zA-Z0-9]{4})$/);
       if(raw&&!match)return;
-      if (![...routes,'river.html','jinling.html','ledger.html','retime.html','qinhuai.html','paper.html','cost.html','turns.html','audit.html'].includes(topic.value))return;
+      if (![...routes,'river.html','jinling.html','ledger.html','retime.html','qinhuai.html','paper.html','cost.html','turns.html','audit.html','cache.html'].includes(topic.value))return;
       const target=new URL(topic.value,shareRoot);
       target.searchParams.set('src',match?'partner':source);
       if(match)target.hash='invite='+match[1];
@@ -54,6 +78,7 @@
       const current=topic.value+'|'+field.value;
       if(event?.type==='change'&&current===signature)return;
       signature=current;
+      selectFilm();
       if(result.textContent!==link('share')){result.hidden=true;result.textContent=''}
       clear.hidden=!field.value.length;button.textContent=field.value.trim()?'复制邀请':'复制链接';
       const url=link('qr');

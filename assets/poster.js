@@ -2,6 +2,7 @@ import {matrix} from './vendor/qr.js'
 const $=s=>document.querySelector(s)
 const panel=$('#paper'),save=$('#save'),state=$('#poster-state'),poster=$('#art')
 const themes={
+ 'cache.html':['金陵雪夜','同样 1 万 token，','读写各花多少？','cache-night','#f9f6ed','#102439','另有普通输入、输出各 500 token。'],
  'turns.html':['多轮用量','改十条文案，','旧对话算了几遍？','turns','#edf5ed','#0d343a','固定长度，无缓存，不截断。'],
  'audit.html':['单次查账','只问了句 7 × 8，','哪两笔算这次的？','audit','#fff5e8','#522819','模拟题，时段内该密钥仅供本次。'],
  'cost.html':['费用试算','输入量是输出量的 5 倍','为什么费用相同？','cost','#f6f3e9','#102442','普通文本，未计缓存和长上下文。'],
@@ -62,7 +63,7 @@ function costDiagram(c,sans,{asOf,estimate}){
  c.restore()
 }
 
-function paint(t,url,photo,brand,lamp){
+function paint(t,url,photo,brand,extra){
  const [tag,a,b,art,paper,ink,detail,fx,fy]=t
  const out=document.createElement('canvas')
  out.width=1080;out.height=1440
@@ -77,7 +78,7 @@ function paint(t,url,photo,brand,lamp){
  }
  const sans='"PingFang SC","Microsoft YaHei",sans-serif'
  const serif='"Songti SC","Noto Serif SC",serif'
- const film=['jinling-steps','river3','cue','qinhuai','paper'].includes(art)
+ const film=['jinling-steps','river3','cue','qinhuai','paper','cache-night'].includes(art)
  c.drawImage(brand,60,49,56,56)
  type('易拓 AI',132,78,37,650,320,'left',sans)
  type(tag,1020,78,35,520,320,'right',sans)
@@ -91,13 +92,15 @@ function paint(t,url,photo,brand,lamp){
   const cw=w*scale,ch=h*scale
   c.drawImage(img,(img.width-cw)*fx,(img.height-ch)*fy,cw,ch,x,y,w,h)
  }
- if(art==='cost'){
+ if(art==='cache-night'){
+  extra.scene(c,sans,photo)
+ }else if(art==='cost'){
   costDiagram(c,sans,photo)
  }else if(art==='audit'||art==='turns'){
   photo.paintExample(c,sans,art)
  }else if(art==='cue'){
   frame(photo,60,y,474,523,fx,fy)
-  frame(lamp,546,y,474,523,.5,.43)
+  frame(extra,546,y,474,523,.5,.43)
   type('16.8 秒　字幕出现',60,1016,37,550,464,'left',sans)
   type('17.8 秒　鱼灯入画',546,1016,37,550,464,'left',sans)
  }else frame(photo,60,y,w,h,fx,fy)
@@ -109,10 +112,10 @@ function paint(t,url,photo,brand,lamp){
  }
  const invite=url.includes('#invite=')
  c.fillStyle=ink;c.globalAlpha=.24;c.fillRect(60,1095,960,2);c.globalAlpha=1
- type(art==='audit'?'扫码核对用量':art==='turns'?'扫码换个轮数':art==='cost'?'扫码改数试算':art==='paper'?'扫码做明信片':art==='cue'?'扫码对齐这一秒':tag==='两表核对'?'扫码试对账':film?'扫码看拆解':'扫码试一题',60,1195,56,660,620,'left',sans)
+ type(art==='cache-night'?'扫码换个输出量':art==='audit'?'扫码核对用量':art==='turns'?'扫码换个轮数':art==='cost'?'扫码改数试算':art==='paper'?'扫码做明信片':art==='cue'?'扫码对齐这一秒':tag==='两表核对'?'扫码试对账':film?'扫码看拆解':'扫码试一题',60,1195,56,660,620,'left',sans)
  type(detail,60,1273,36,530,620,'left',sans)
  type(invite?'含邀请，邀请人可能获奖励。':['audit','turns'].includes(art)?'免费练习，无需登录。':art==='paper'?'免登录存图，输入只留在本机。':'免登录看示例，易拓 AI 模型另计费。',60,1347,29,440,620,'left',sans)
- type(['cost','turns','audit'].includes(art)?'广告 · 易拓 AI 模型按量计费 · 以账单为准':['qinhuai','paper'].includes(art)?'广告 · 易拓 AI 自有推广 · AI 辅助三维动画':invite?'广告 · AI 生成画面 · 易拓 AI 模型另计费':'广告 · 易拓 AI 自有推广 · AI 生成画面',60,1396,24,440,620,'left',sans)
+ type(art==='cache-night'?'广告 · AI 辅助绘制 · 读不含首建费 · 以账单为准':['cost','turns','audit'].includes(art)?'广告 · 易拓 AI 模型按量计费 · 以账单为准':['qinhuai','paper'].includes(art)?'广告 · 易拓 AI 自有推广 · AI 辅助三维动画':invite?'广告 · AI 生成画面 · 易拓 AI 模型另计费':'广告 · 易拓 AI 自有推广 · AI 生成画面',60,1396,24,440,620,'left',sans)
  const q=matrix(url),unit=Math.floor(320/(q.size+8)),total=(q.size+8)*unit
  const x0=1020-total,y0=1267-Math.floor(total/2)
  c.fillStyle='#fff';c.fillRect(x0,y0,total,total)
@@ -132,15 +135,15 @@ async function render({url,file}){
  panel.className='paper loading';panel.hidden=false;panel.setAttribute('aria-busy','true')
  try{
   const timing=t[3]==='cue'
-  const [img,logo,lamp]=await Promise.all([t[3]==='cost'?import('./cost-core.mjs'):['audit','turns'].includes(t[3])?import('./usage-poster.mjs'):load('img/'+t[3]+(timing?'.jpg':'.webp')),load('img/yituo.png'),timing?load('img/cue-lamp.jpg'):null])
+  const [img,logo,extra]=await Promise.all([t[3]==='cost'?import('./cost-core.mjs'):['audit','turns'].includes(t[3])?import('./usage-poster.mjs'):load('img/'+t[3]+(timing?'.jpg':'.webp')),load('img/yituo.png'),timing?load('img/cue-lamp.jpg'):t[3]==='cache-night'?import('./night-poster.mjs'):null])
   if(id!==count)return
-  const out=paint(t,url,img,logo,lamp)
+  const out=paint(t,url,img,logo,extra)
   const blob=await new Promise(resolve=>out.toBlob(resolve,'image/png'))
   if(!blob)throw new Error('missing file')
   if(id!==count)return
   ready={blob,name:t[0]+'-'+(url.includes('#invite=')?'含邀请':'普通分享')+'.png'}
   poster.getContext('2d').drawImage(out,0,0)
-  const diagram=['turns','audit'].includes(t[3])?img.label(t[3]):''
+  const diagram=['turns','audit'].includes(t[3])?img.label(t[3]):t[3]==='cache-night'?extra.caption:''
   const cost=t[3]==='cost'?'本例输出单价是输入的 5 倍，两项各花 0.04 额度，合计 0.08 站内额度。':''
   poster.setAttribute('aria-label',t[0]+'，'+t[1]+t[2]+cost+diagram+(url.includes('#invite=')?'含邀请':'普通分享'))
   panel.setAttribute('aria-label','海报预览');panel.className='paper'

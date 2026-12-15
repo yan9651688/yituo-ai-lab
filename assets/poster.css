@@ -23,3 +23,21 @@
  .form .hint{margin-top:4px}.partners .actions{margin-top:16px}
  .paper{width:clamp(195px,32svh,360px);max-width:98%}
 }
+
+.creator{margin-top:18px;border-bottom:1px solid var(--hair)}
+.creator details{margin:0;border-top:1px solid var(--hair);font-size:14px}
+.creator summary{width:100%;display:flex;align-items:center;gap:10px;min-height:48px;color:var(--ink);font-weight:590;list-style:none}
+.creator summary::-webkit-details-marker{display:none}
+.creator summary:after{display:block;content:'';width:7px;height:7px;margin:0 6px 3px 3px;transform:rotate(45deg);border:solid currentColor;border-width:0 1.5px 1.5px 0}
+.creator details[open] summary:after{transform:translateY(3px) rotate(225deg)}
+.creator summary small{font-size:13px;color:var(--dim);margin-left:auto;font-weight:450}
+.creator p{font-size:14px;margin:0 0 6px}
+.creator .note{font-size:13px;margin:7px 0 14px}
+.take,.terms-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.terms-links{gap:22px;margin:0 0 6px}
+.take a{background:var(--tint);border-radius:12px;display:flex;flex-flow:column;align-items:flex-start;flex:1;gap:0;min-height:65px;min-width:80px;padding:8px 12px;font-size:14px}
+.take a:hover,.take a:focus-visible{background:var(--good-bg)}
+.take a[download] span{font-size:12px;color:var(--dim)}
+.take #film-preview{flex:1.15;flex-direction:row;align-items:center;justify-content:center;gap:4px;background:var(--ink);color:var(--bg)}
+@media(max-width:355px){.take a{font-size:13px;padding-inline:7px;min-width:73px}.take{gap:6px}.creator summary{gap:6px}}
+@media(prefers-reduced-motion:no-preference){.creator summary:after{transition:transform .18s ease-out}.creator details[open]>:not(summary){animation:show .18s ease-out}}

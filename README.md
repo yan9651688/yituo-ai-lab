@@ -138,6 +138,8 @@ python3 -B -m unittest discover -s examples -p test_request_cost.py
 
 ### 博主推广分成
 
+选[金陵雪夜](https://yan9651688.github.io/yituo-ai-lab/partners.html?topic=cache)讲缓存，选[只问了一句](https://yan9651688.github.io/yituo-ai-lab/partners.html?topic=audit)讲单次查账。展开「配套短片」，可以预览或下载横竖屏演示。两支短片都只有配乐，画面不带邀请码。请保留广告与 AI 标识，并遵守发布平台的规则。
+
 用练习册做教程的作者可以先看[易拓官网](https://www.yituohub.si/)，再找[老颜同学](https://x.com/laoyantongxue)聊 API 中转合作。请先确认合作比例，再用你自己的邀请链接分享。
 
 博主推广分成为 15%–25%，具体比例按推广量事先商定。只计直邀用户成功的人民币首充和续充，订阅与美元支付除外。
