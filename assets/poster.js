@@ -55,11 +55,11 @@ function paint(t,url,photo,brand){
  }
  const invite=url.includes('#invite=')
  c.fillStyle=ink;c.globalAlpha=.24;c.fillRect(60,1095,960,2);c.globalAlpha=1
- type(film?'扫码看拆解':'扫码试一题',60,1195,56,660,640,'left',sans)
- type(detail,60,1273,36,530,640,'left',sans)
- type(invite?'含邀请，邀请人可能获奖励。':'免登录看示例，易拓 AI 模型另计费。',60,1347,29,440,650,'left',sans)
- type(invite?'广告 · AI 生成画面 · 易拓 AI 模型另计费':'广告 · 易拓 AI 自有推广 · AI 生成画面',60,1396,24,440,660,'left',sans)
- const q=matrix(url),unit=Math.floor(300/(q.size+8)),total=(q.size+8)*unit
+ type(film?'扫码看拆解':'扫码试一题',60,1195,56,660,620,'left',sans)
+ type(detail,60,1273,36,530,620,'left',sans)
+ type(invite?'含邀请，邀请人可能获奖励。':'免登录看示例，易拓 AI 模型另计费。',60,1347,29,440,620,'left',sans)
+ type(invite?'广告 · AI 生成画面 · 易拓 AI 模型另计费':'广告 · 易拓 AI 自有推广 · AI 生成画面',60,1396,24,440,620,'left',sans)
+ const q=matrix(url),unit=Math.floor(320/(q.size+8)),total=(q.size+8)*unit
  const x0=1020-total,y0=1267-Math.floor(total/2)
  c.fillStyle='#fff';c.fillRect(x0,y0,total,total)
  c.fillStyle='#0c1a1b'

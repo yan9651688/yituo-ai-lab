@@ -22,3 +22,7 @@ button:disabled{color:var(--dim);cursor:wait}
 .thread .actions{margin-top:14px}
 .thread .note{min-height:21px}
 @media(max-width:430px){.thread{padding-top:20px}#response{font-size:15px}}
+
+.thread #validation{color:var(--dim)}
+.thread:has(input[aria-invalid=true]) #validation{color:#a23b14}
+@media(prefers-color-scheme:dark){.thread:has(input[aria-invalid=true]) #validation{color:#ffad7a}}
