@@ -71,7 +71,7 @@
     <div class="downloads"><a href="examples/early.srt" download="鱼灯-提前.srt">下载原题</a><a href="examples/aligned.srt" download="鱼灯-对齐.srt">下载结果</a></div>
    </details>
    <div class="actions"><button id="copy" type="button" class="primary" hidden>复制例题</button><a id="try" href="https://www.yituohub.si/playground?utm_source=lab&amp;utm_campaign=practice&amp;utm_content=retime" target="_blank" rel="noopener noreferrer">打开易拓 ↗</a></div>
-   <p class="note">本机练习免费，发送按量计费。　<a href="cost.html" class="minor" data-internal>费用试算</a></p>
+   <p class="note">本机校时免费，发送按量计费。　<a href="cost.html" class="minor" data-internal>费用试算</a></p>
    <p class="note" id="invite" hidden>含邀请，邀请人可能获奖励。<button id="remove" type="button">去除邀请</button></p>
   </div>
  </section>
@@ -88,11 +88,41 @@
   </div>
   <p class="note" id="shift-tip">提前一秒填 −1，延后半秒填 0.5。</p>
   <p class="note" id="file-state" role="status"></p>
+  <!-- cue begin -->
+  <p id="cue-unavailable" class="note" role="status" hidden></p>
+  <details id="short-cue" hidden>
+   <summary>精简长句</summary>
+   <div class="cue-row">
+    <label for="cue-limit">每行上限</label>
+    <select id="cue-limit" aria-describedby="cue-note">
+     <option value="10">10 字</option><option value="14" selected>14 字</option>
+     <option value="18">18 字</option><option value="22">22 字</option>
+    </select>
+    <span id="cue-counter" role="status"></span>
+   </div>
+   <p id="cue-note" class="note"></p>
+   <div id="cue-area" hidden>
+    <div class="cue-nav">
+     <label for="cue-text" id="cue-position"></label>
+     <div><button id="cue-prev" type="button">上一行</button><button id="cue-next" type="button">下一行</button></div>
+    </div>
+    <textarea id="cue-text" autocomplete="off" autocorrect="off" spellcheck="false" rows="2" maxlength="600" aria-describedby="cue-privacy"></textarea>
+    <p class="note" id="cue-privacy">仅改解说稿。复制前删掉隐私。</p>
+    <details id="cue-preview">
+     <summary>预览问题</summary>
+     <textarea id="cue-question" autocomplete="off" spellcheck="false" rows="5" readonly aria-label="本次复制内容"></textarea>
+    </details>
+    <div class="cue-buttons"><button type="button" id="cue-copy" disabled>复制问题</button><a id="cue-go" href="https://www.yituohub.si/playground" target="_blank" rel="noreferrer noopener">去易拓对话 ↗</a></div>
+    <p class="note" id="cue-fee">复制单行和要求。粘贴发送按量计费。</p>
+    <p id="cue-status" class="note" role="status"></p>
+   </div>
+  </details>
+  <!-- cue end -->
  </details>
  <details>
   <summary>第一次用易拓</summary>
-  <p>先看<a href="https://www.yituohub.si/pricing" rel="noopener noreferrer" target="_blank">模型单价</a>和<a href="https://www.yituohub.si/wallet" rel="noopener noreferrer" target="_blank">余额</a>。想试网页对话，复制上面的例题，打开易拓，选好模型再发送。</p>
-  <p>想在电脑上做同一题，可以看<a href="https://www.yituohub.si/guide" target="_blank" rel="noopener noreferrer">配置教程</a>。用完在<a href="https://www.yituohub.si/usage-logs" rel="noopener noreferrer" target="_blank">调用记录</a>里核对用量和费用。</p>
+  <p>先看<a href="https://www.yituohub.si/pricing" rel="noopener noreferrer" target="_blank">模型单价</a>和<a href="https://www.yituohub.si/wallet" rel="noopener noreferrer" target="_blank">余额</a>。复制例题，登录易拓后选模型，粘贴发送。网页对话无需自建密钥。</p>
+  <p>想在电脑上做同一题，可以看<a href="https://www.yituohub.si/guide" target="_blank" rel="noopener noreferrer">配置教程</a>。没收到回复时，先查<a href="https://www.yituohub.si/usage-logs" rel="noopener noreferrer" target="_blank">使用日志</a>，避免重复发送。</p>
  </details>
 </section>
 <footer><a href="caption.html?src=share" data-internal data-route="caption.html" class="minor">下一题 · 精简字幕</a>　《冬日金陵》选段 · AI 生成画面 · 配乐《灯在雪里》</footer>

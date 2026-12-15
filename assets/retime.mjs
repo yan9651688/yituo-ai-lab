@@ -154,6 +154,27 @@ byId('save-demo').onclick=event=>{
 }
 const input=byId('my-file'), offset=byId('my-shift'), save=byId('my-save')
 let localTrack=null,revision=0
+// A missing optional editor must leave local retiming fully usable.
+let editor=null, reviewText=''
+async function installShortEditor(){
+  const panel=byId('short-cue')
+  if(!panel)return
+  try{
+    const mod=await import('./cue-editor.mjs')
+    editor=mod.prepareEditor(panel)
+    if(localTrack&&reviewText)editor.load(reviewText)
+  }catch{
+    panel.hidden=true
+    note('cue-unavailable','精简长句暂不可用，仍可校时。')
+  }
+}
+function loadShortEditor(text){
+  reviewText=text
+  if(!editor)return
+  if(text)editor.load(text)
+  else editor.clear()
+}
+installShortEditor()
 function updateFileState(text,error=false) {
   byId('file-state').textContent=text
   byId('file-state').classList.toggle('bad',error)
@@ -172,6 +193,7 @@ function refresh() {
 function clear() {
   revision++
   localTrack=null
+  loadShortEditor('')
   input.value=''
   offset.value='1'
   save.disabled=true
@@ -181,6 +203,7 @@ input.onchange=async()=>{
   const id=++revision
   const file=input.files[0]
   localTrack=null
+  loadShortEditor('')
   save.disabled=true
   if(!file){clear();return}
   updateFileState('读取中…')
@@ -192,6 +215,7 @@ input.onchange=async()=>{
     const text=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(bytes)
     localTrack=parseSrt(text)
     refresh()
+    loadShortEditor(text)
   } catch (error) {
     if(id!==revision)return
     input.value=''
