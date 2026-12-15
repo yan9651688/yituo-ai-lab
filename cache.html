@@ -84,6 +84,12 @@
    <p>使用 Claude 原生返回时，<code>input_tokens</code> 仅计普通输入。缓存读取看 <code>cache_read_input_tokens</code>，写入看 <code>cache_creation_input_tokens</code>。混用时长要按明细拆开，别把总数再加一遍。</p>
    <p><a class="minor" href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching#tracking-cache-performance" target="_blank" rel="noopener noreferrer">核对原字段 ↗</a>　<a class="minor" data-internal href="audit.html">单次查账</a></p>
   </details>
+  <details id="mixed">
+   <summary>混合读写</summary>
+   <p>读 6,000，写 4,000。写入的 4,000 里，3,000 存 5 分钟，1,000 存 1 小时。加上普通输入 500，总输入就是 10,500 token。</p>
+   <p>若输出 500 token，合计 0.1122 个额度。写入总数只用来核对，两档明细分别计费。</p>
+   <p><a class="minor" href="https://github.com/yan9651688/yituo-ai-lab/blob/main/examples/cache_cost.py" target="_blank" rel="noopener noreferrer">Python 复算 ↗</a></p>
+  </details>
  </section>
  <section class="movie" id="clip">
   <div class="pair"><h2>金陵雪夜</h2><span>24 秒 · 纯配乐</span></div>
@@ -91,6 +97,15 @@
    <track label="简体中文" kind="captions" srclang="zh" src="film/cache.vtt">
   </video>
   <p class="note">易拓 AI 广告 · AI 辅助制作　<a href="film/cache.mp4" class="minor">打开短片</a></p>
+  <details id="transcript">
+   <summary>短片字幕</summary>
+   <p><time datetime="PT0S">00:00</time>　5 分钟缓存，写是读的 12.5 倍。整笔账呢？</p>
+   <p><time datetime="PT4S">00:04</time>　同一段 1 万 token，读已有缓存用 0.012，写入 5 分钟缓存用 0.150 个额度。</p>
+   <p><time datetime="PT8S">00:08</time>　普通输入和输出各 500 token，每笔另加 0.036。</p>
+   <p><time datetime="PT12S">00:12</time>　读缓存合计 0.048，写缓存合计 0.186，相差 0.138。读取不含首建费。</p>
+   <p><time datetime="PT16S">00:16</time>　0.186 除以 0.048，约为 3.88 倍。</p>
+   <p><time datetime="PT20S">00:20</time>　分开看缓存读取和写入，没命中也不一定会重写。</p>
+  </details>
  </section>
 </div>
 <footer><a data-internal href="turns.html">多轮用量</a><a href="https://www.yituohub.si/pricing" rel="noopener noreferrer" target="_blank">登录查单价 ↗</a></footer>

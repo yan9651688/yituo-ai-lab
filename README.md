@@ -54,6 +54,8 @@ python3 -B -m unittest discover -s examples -p test_request_cost.py
 
 [查看计算](assets/cache-core.mjs) · [核对返回字段](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#tracking-cache-performance) · 短片为易拓 AI 广告，AI 辅助绘制和编曲。纯器乐《雪落书檐》使用 [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) 的 CC0 采样。
 
+同一条请求里也可能既读又写。[混合读写复算](examples/cache_cost.py)和[测试](examples/test_cache_cost.py)只用 Python 标准库。输入 500，读 6,000，写 4,000，总输入为 10,500 token。若 5 分钟和 1 小时分别写 3,000 和 1,000，另有输出 500，则合计 0.1122 个额度。别把写入总数和两档明细再加一次。
+
 ## [两表核对](https://yan9651688.github.io/yituo-ai-lab/ledger.html?src=github)
 
 两张表都有 20 件，逐单看只有 0081 对上了。展开 0142，看看两行发货记录为什么要单列。支持粘贴两列脱敏数据，单号保留前导零。核对与导出 Excel 都在浏览器内完成。分享按钮只复制工具地址。AI 例题使用固定的虚构样表。
