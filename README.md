@@ -46,6 +46,14 @@ python3 -B -m unittest discover -s examples -p test_request_cost.py
 
 **同样的额度能用几次？** 展开[能用几次](https://yan9651688.github.io/yituo-ai-lab/cost.html?src=share#budget)，手填站内额度。例如填 2，上表头两行单次分别用 0.08 和 0.4 个额度，相同用量约能用 25 次和 5 次。这里的 2 是假设的预算。历史消息、工具和缓存都会影响实际消耗。工具不会读取钱包，复制和分享均不含你填的额度。
 
+## [金陵雪夜 · 缓存读写](https://yan9651688.github.io/yituo-ai-lab/cache.html?src=github)
+
+写入 5 分钟缓存的单价是读取的 12.5 倍，整笔账也是 12.5 倍吗？[拖动输出量](https://yan9651688.github.io/yituo-ai-lab/cache.html?src=github)或[观看 24 秒短片](https://yan9651688.github.io/yituo-ai-lab/cache.html?src=github#clip)。
+
+按 2026 年 12 月 15 日易拓 claude 组 standard 档的 claude-opus-4-8 示例，前缀 1 万 token，另有普通输入和输出各 500 token。读已有缓存合计 0.048，写入 5 分钟缓存合计 0.186 个站内额度。两笔相差 0.138，后者约为前者的 3.88 倍。读取不含此前建缓存的费用，未命中也不一定会写入。价格以实际账单为准。
+
+[查看计算](assets/cache-core.mjs) · [核对返回字段](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#tracking-cache-performance) · 短片为易拓 AI 广告，AI 辅助绘制和编曲。纯器乐《雪落书檐》使用 [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) 的 CC0 采样。
+
 ## [两表核对](https://yan9651688.github.io/yituo-ai-lab/ledger.html?src=github)
 
 两张表都有 20 件，逐单看只有 0081 对上了。展开 0142，看看两行发货记录为什么要单列。支持粘贴两列脱敏数据，单号保留前导零。核对与导出 Excel 都在浏览器内完成。分享按钮只复制工具地址。AI 例题使用固定的虚构样表。

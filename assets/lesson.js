@@ -182,11 +182,11 @@
     alertUser(remembered?'本标签页已去除该邀请':'已去除本页邀请');
   };
   const share=$('[data-share]');
-  share.hidden=['cost','turns'].includes(page)&&$('#app').hidden;
+  share.hidden=['cost','turns','cache'].includes(page)&&$('#app').hidden;
   share.onclick=()=>{
-    const url=new URL(['river','jinling','ledger','retime','cost','qinhuai','caption','paper','turns','audit'].includes(page)?page+'.html':routes[messages.indexOf(page)],shareRoot);
+    const url=new URL(['river','jinling','ledger','retime','cost','qinhuai','caption','paper','turns','audit','cache'].includes(page)?page+'.html':routes[messages.indexOf(page)],shareRoot);
     url.searchParams.set('src','share');
-    copy(url.href,code?'普通分享，不含邀请':page==='paper'?'已复制链接，不含题字':['jinling','qinhuai'].includes(page)?'已复制短片链接':['cost','turns'].includes(page)?'只分享工具，不含用量':page==='ledger'?'分享链接不含你的表格':'已复制练习链接');
+    copy(url.href,code?'普通分享，不含邀请':page==='paper'?'已复制链接，不含题字':['jinling','qinhuai'].includes(page)?'已复制短片链接':['cost','turns','cache'].includes(page)?'只分享工具，不含用量':page==='ledger'?'分享链接不含你的表格':'已复制练习链接');
   };
   if(page==='caption'){
     const act=$('#copy');
@@ -219,7 +219,7 @@
     $('#copy').onclick=()=>copy($('#source').textContent,'已复制八音盒分镜');
     return;
   }
-  if(page==='cost'||page==='turns'){
+  if(page==='cost'||page==='turns'||page==='cache'){
     const quote=$('#copy');
     quote.onclick=()=>{
       if(!quote.disabled&&quote.dataset.summary)copy(quote.dataset.summary,'已复制试算明细');

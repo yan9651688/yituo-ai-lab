@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<title>缓存读写，整笔账差多少？ · 易拓 AI</title>
+<meta name="description" content="固定 1 万 token 的前缀，调整输出，看读取已有缓存和新写入缓存的费用差别。含 24 秒金陵雪夜算例，免登录。">
+<link rel="canonical" href="https://yan9651688.github.io/yituo-ai-lab/cache.html">
+<link rel="icon" href="img/yituo.png">
+<meta property="og:title" content="金陵雪夜 · 缓存读写，整笔账差多少？">
+<meta property="og:description" content="调整输出，看两笔费用怎么变。">
+<meta property="og:image" content="https://yan9651688.github.io/yituo-ai-lab/img/cache.webp">
+<link rel="stylesheet" href="assets/guide.css">
+<link rel="stylesheet" href="assets/cache.css">
+<script defer src="assets/lesson.js?v=20261215-cache"></script>
+<script id="cost-script" type="module" src="assets/cache.mjs"></script>
+</head>
+<body data-page="cache">
+<header>
+ <a data-internal class="brand" href="index.html"><img src="img/yituo.png" alt="" width="32" height="32">易拓 AI</a>
+ <div class="pages"><a data-internal href="cost.html">单次试算</a><button data-share id="share" hidden>分享工具</button></div>
+</header>
+<main>
+<p id="waiting" role="status"><span id="wait">加载试算中…</span>　<a id="retry" class="minor" href="">重新加载</a></p>
+<noscript>试算需要脚本。按短片的例子，两笔分别用 0.048 和 0.186 个站内额度。</noscript>
+<div id="app" hidden>
+ <section class="control" aria-label="用量">
+  <div class="pair"><h1>缓存读写</h1><button id="reset" type="button">还原示例</button></div>
+  <p class="hint">同一段前缀，整笔账差多少？</p>
+  <div class="dial">
+   <div class="pair"><label for="tokens">输出</label><output id="quantity" for="tokens"></output></div>
+   <div class="adjust">
+    <button type="button" id="minus" aria-label="减少 50 token">−</button>
+    <input id="tokens" type="range" min="0" max="4000" step="50" value="500">
+    <button type="button" id="plus" aria-label="增加 50 token">+</button>
+   </div>
+   <div class="pair ends" aria-hidden="true"><span>0</span><span>4,000</span></div>
+  </div>
+  <fieldset>
+   <legend>缓存有效期</legend>
+   <div class="options">
+    <label><input name="ttl" value="5" type="radio" checked><span>5 分钟</span></label>
+    <label><input name="ttl" value="60" type="radio"><span>1 小时</span></label>
+   </div>
+  </fieldset>
+  <p class="context">前缀 1 万 token，另含 500 token 普通输入</p>
+ </section>
+ <section class="results" aria-label="两笔总额">
+  <div class="sheet">
+   <div class="pair"><h2>整笔费用</h2><span class="unit">站内额度</span></div>
+   <div class="bill read">
+    <div class="pair"><span>读已有缓存</span><b id="read"></b></div>
+    <div class="track" aria-hidden="true"><i id="readBar"></i><i id="readRest"></i></div>
+   </div>
+   <div class="bill write">
+    <div class="pair"><span>写新缓存</span><b id="write"></b></div>
+    <div class="track" aria-hidden="true"><i id="writeBar"></i><i id="writeRest"></i></div>
+   </div>
+   <div class="pair key"><span>实色为缓存</span><span>斜纹为其余用量</span></div>
+   <div id="sum" role="status" aria-atomic="true"><span id="voice" class="sr"></span><strong id="multiple"></strong><span id="diff"></span></div>
+  </div>
+  <div class="actions"><button id="copy" class="primary" type="button" disabled>复制明细</button><a id="try" href="https://www.yituohub.si/playground" target="_blank" rel="noopener noreferrer">打开易拓 ↗</a></div>
+  <p class="note">本机免费试算。在线对话按量计费。</p>
+  <p class="note" id="invite" hidden>含邀请，邀请人可能获奖励。<button id="remove" type="button">去除邀请</button></p>
+ </section>
+</div>
+<div class="more">
+ <section class="notes" aria-label="试算依据">
+  <p class="model">claude-opus-4-8 · claude · standard</p>
+  <details id="formula">
+   <summary>怎么算的</summary>
+   <div id="lines"></div>
+   <p id="math"></p>
+   <p>示例取 2026 年 12 月 15 日易拓分组价。每百万 token 的站内额度为普通输入 12、输出 60、读取 1.2、写入 5 分钟 15、写入 1 小时 24。已含分组倍率。</p>
+   <p>只比较两种单次请求。前缀全部读已有缓存或全部写入，不重复算普通输入。读取不含首建费。长上下文、工具等额外费用未计，实际以账单为准。</p>
+  </details>
+  <details id="check">
+   <summary>怎么对账</summary>
+   <p>先在<a class="minor" href="https://www.yituohub.si/usage-logs" rel="noopener noreferrer" target="_blank">调用记录</a>找同一条请求，再分开看缓存读取、写入和普通输入。</p>
+   <p>没读到缓存，也可能只用了普通输入。写入看实际用量和时长。</p>
+   <p>使用 Claude 原生返回时，<code>input_tokens</code> 仅计普通输入。缓存读取看 <code>cache_read_input_tokens</code>，写入看 <code>cache_creation_input_tokens</code>。混用时长要按明细拆开，别把总数再加一遍。</p>
+   <p><a class="minor" href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching#tracking-cache-performance" target="_blank" rel="noopener noreferrer">核对原字段 ↗</a>　<a class="minor" data-internal href="audit.html">单次查账</a></p>
+  </details>
+ </section>
+ <section class="movie" id="clip">
+  <div class="pair"><h2>金陵雪夜</h2><span>24 秒 · 纯配乐</span></div>
+  <video controls playsinline preload="none" poster="img/cache.webp" width="1920" height="1080" aria-label="金陵雪夜，缓存读写计费示例" src="film/cache.mp4">
+   <track label="简体中文" kind="captions" srclang="zh" src="film/cache.vtt">
+  </video>
+  <p class="note">易拓 AI 广告 · AI 辅助制作　<a href="film/cache.mp4" class="minor">打开短片</a></p>
+ </section>
+</div>
+<footer><a data-internal href="turns.html">多轮用量</a><a href="https://www.yituohub.si/pricing" rel="noopener noreferrer" target="_blank">登录查单价 ↗</a></footer>
+</main>
+<div id="toast" role="status"></div>
+<dialog id="manual" aria-label="手动复制"><button id="close">关闭</button><h2>长按复制</h2><textarea rows="10" readonly aria-label="待复制内容"></textarea></dialog>
+</body></html>
