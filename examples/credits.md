@@ -16,6 +16,8 @@
 
 [网页对话](https://www.yituohub.si/playground)无需自建密钥。选好模型后，可以用一句短问题，如「把明天下午两点开会改成一句通知」。发送一次，到[使用日志](https://www.yituohub.si/usage-logs)核对实际消耗。页面没及时回复，先查记录再决定是否重试。
 
+想先估算能用几次，可以在[本机试算](https://yan9651688.github.io/yituo-ai-lab/cost.html?src=share#budget)里填入已到账的额度，按自己的总输入和输出量换算。试算不会读取钱包或发起调用。
+
 按本次核对的 `gpt-codex` 分组 `gpt-6.2-sol` 普通文本价格举例，输入每百万 token 4 个额度，输出每百万 token 20 个额度。假设一条记录的总输入是 1,000 token，输出是 200 token。
 
 ```text

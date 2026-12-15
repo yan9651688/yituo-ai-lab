@@ -4,6 +4,7 @@ body{--base:#113f39;--accent:#efb85b;--pale:#adcec1;font-variant-numeric:tabular
 .links{gap:24px}.links button{border:1px solid var(--hair);border-radius:40px;padding:7px 16px;min-height:42px}
 .calculator{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,8vw,102px);align-items:center;margin:60px auto}
 .choose,.right{min-width:0}
+@media(min-width:761px){body[data-page="cost"] .calculator{align-items:start}body[data-page="cost"] .choose{padding-top:clamp(20px,3.5vw,48px)}}
 h1{font-size:clamp(36px,4.7vw,53px)}
 #reset{font-size:14px;color:var(--ok);min-height:44px}
 .inputs{display:flex;flex-direction:column;gap:18px;margin:30px 0 0}
@@ -22,7 +23,21 @@ input[aria-invalid=true]{border-color:#bd5734}
 .lines,.units{font-size:15px;margin:8px 0}.lines b,.units b{font-weight:570}
 .lines span:before{content:'';background:var(--pale);display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:10px;vertical-align:2px}.lines+.lines span:before{background:var(--accent)}
 .units{margin:18px 0 0;padding-top:15px;border-top:1px dashed #cdeadd5c;color:#dbf0e8}
-#scope{margin:22px 0 12px}
+#scope{margin:22px 0 0}
+#budget{margin:0 0 9px}
+#budget summary{color:var(--ok);font-weight:530;font-size:14px;line-height:30px}
+.budget-body{background:var(--tint);border-radius:16px;padding:9px 16px 12px}
+.budget-body .row{min-height:35px;color:var(--dim);font-size:14px}
+#amount{margin:2px 0 0}
+#capacity{background:none;border:0;font-size:16px;font-weight:570;padding:0;margin:9px 0 0}
+#capacity:empty{display:none}
+#amount[aria-invalid=true]+#capacity{font-size:14px;color:#ab3a21}
+#history-note{margin:4px 0 0}
+#empty,#use-offer{color:var(--ok);min-height:35px;font-size:14px}
+#use-offer{margin-inline-start:8px;text-decoration:underline;text-underline-offset:3px}
+#credit-note .minor{color:var(--ok)}
+@media(prefers-color-scheme:dark){#amount[aria-invalid=true]+#capacity{color:#ffab89}}
+@media(prefers-reduced-motion:no-preference){#budget[open] .budget-body{animation:show .16s cubic-bezier(.23,1,.32,1)}}
 .actions button:disabled{opacity:.5;cursor:default}
 .right .actions .primary{background:var(--base);color:#fff}
 .right .actions a{background:var(--tint)}
@@ -40,7 +55,7 @@ footer{margin:21px 0 30px;flex-wrap:wrap}
  h1{font-size:30px}.hint{font-size:14px;margin-top:0}#reset{min-height:38px}
  .slip{padding:16px 20px 15px;border-radius:16px 16px 0 0}.stamp h2{font-size:14px}.stamp time{font-size:12px}
  #total{font-size:clamp(27px,8.9vw,37px);margin:6px 0 11px}.rail{height:6px;margin-bottom:11px}.lines,.units{margin:4px 0;font-size:14px}.units{margin-top:9px;padding-top:8px}
- #scope{margin:18px 0 10px}.actions button,.actions a{min-height:45px}footer{display:block}footer span{display:block;margin-top:10px}
+ #scope{margin:18px 0 0}.actions button,.actions a{min-height:45px}footer{display:block}footer span{display:block;margin-top:10px}
 }
 @media(max-width:360px){.links{gap:9px}.links button{font-size:13px;padding:5px 8px}.links .lab{font-size:13px;white-space:nowrap}header{gap:5px}header .brand{font-size:16px;gap:4px}.slip{padding-inline:15px}.inputs{gap:9px}.row{gap:6px}.note{font-size:12px}.calculator{margin-top:13px}.inputs label select{font-size:15px}}
 @media(prefers-color-scheme:dark){body{--base:#143e37}.right .actions .primary{background:#b3e5d0;color:#132a24}#error{color:#ffab89}}
