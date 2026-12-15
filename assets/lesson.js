@@ -41,7 +41,7 @@
       const raw=field.value.trim();
       const match=raw.match(/^https:\/\/www\.yituohub\.si\/sign-up\?aff=([a-zA-Z0-9]{4})$/);
       if(raw&&!match)return;
-      if (![...routes,'river.html','jinling.html','ledger.html','retime.html','qinhuai.html'].includes(topic.value))return;
+      if (![...routes,'river.html','jinling.html','ledger.html','retime.html','qinhuai.html','paper.html'].includes(topic.value))return;
       const target=new URL(topic.value,shareRoot);
       target.searchParams.set('src',match?'partner':source);
       if(match)target.hash='invite='+match[1];
@@ -149,9 +149,9 @@
   const share=$('[data-share]');
   share.hidden=page==='cost'&&$('#app').hidden;
   share.onclick=()=>{
-    const url=new URL(['river','jinling','ledger','retime','cost','qinhuai','caption'].includes(page)?page+'.html':routes[messages.indexOf(page)],shareRoot);
+    const url=new URL(['river','jinling','ledger','retime','cost','qinhuai','caption','paper'].includes(page)?page+'.html':routes[messages.indexOf(page)],shareRoot);
     url.searchParams.set('src','share');
-    copy(url.href,code?'普通分享，不含邀请':['jinling','qinhuai'].includes(page)?'已复制短片链接':page==='cost'?'只分享工具，不含用量':page==='ledger'?'分享链接不含你的表格':'已复制练习链接');
+    copy(url.href,code?'普通分享，不含邀请':page==='paper'?'已复制链接，不含题字':['jinling','qinhuai'].includes(page)?'已复制短片链接':page==='cost'?'只分享工具，不含用量':page==='ledger'?'分享链接不含你的表格':'已复制练习链接');
   };
   if(page==='caption'){
     const act=$('#copy');
@@ -166,6 +166,11 @@
         }
       }finally{act.disabled=false}
     };
+    return;
+  }
+  if(page==='paper'){
+    $('#copy').hidden=false;
+    $('#copy').onclick=()=>copy($('#source').textContent,'已复制原题，不含你的题字');
     return;
   }
   if(page==='qinhuai'){

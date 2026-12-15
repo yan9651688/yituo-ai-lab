@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob:; script-src 'self'; style-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>纸上金陵 · 把南京做成一张明信片 | 易拓 AI</title>
+<meta name="description" content="翻开一座纸做的南京。看 14 秒纯音乐短片，写几个字，保存自己的金陵明信片。免登录，题字只留在本机。">
+<link rel="canonical" href="https://yan9651688.github.io/yituo-ai-lab/paper.html">
+<link rel="icon" href="img/yituo.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="纸上金陵 · 把南京寄给你">
+<meta property="og:description" content="纸燕一抬翅，整座城就立起来了。写几个字，做张明信片。">
+<meta property="og:url" content="https://yan9651688.github.io/yituo-ai-lab/paper.html">
+<meta property="og:image" content="https://yan9651688.github.io/yituo-ai-lab/img/paper.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="纸燕飞过霞光，城门、塔和桥从书页立起。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="纸上金陵 · 把南京寄给你">
+<meta name="twitter:description" content="翻开一座纸做的南京，写一张明信片。">
+<meta name="twitter:image" content="https://yan9651688.github.io/yituo-ai-lab/img/paper.jpg">
+<link rel="stylesheet" href="assets/paper.css">
+<script defer src="assets/lesson.js"></script>
+<script type="module" src="assets/paper.mjs"></script>
+</head>
+<body data-page="paper">
+<header>
+ <a class="brand" data-internal href="index.html"><img src="img/yituo.png" width="32" height="32" alt="">易拓 AI</a>
+ <nav><a href="qinhuai.html" data-internal>秦淮雪</a><button data-share type="button" hidden>分享链接</button></nav>
+</header>
+<main>
+<article aria-labelledby="title">
+ <figure class="picture">
+  <img id="base" src="img/paper-card.webp" alt="纸燕越过朱桥和梅树，飞向城塔上空" width="1080" height="1440" fetchpriority="high">
+  <canvas id="print" width="1080" height="1440" hidden role="img" aria-label="题字明信片"></canvas>
+  <canvas id="fold" width="384" height="512" hidden role="img" aria-label="翻页中的金陵立体书"></canvas>
+  <img id="result" hidden alt="可长按保存的明信片" width="1080" height="1440">
+  <div id="cover-error" hidden><p>画面未能加载</p><button class="flat" type="button" id="again">重新加载</button></div>
+ </figure>
+ <section class="desk">
+  <h1 id="title">纸上金陵</h1>
+  <p class="sub">写几个字，把南京寄给你。</p>
+  <div id="loader" role="status">正在打开画册…</div>
+  <noscript><p>请开启脚本后题字。</p></noscript>
+  <div id="app" hidden>
+   <div role="group" aria-label="选择玩法" class="modes"><button id="card" aria-pressed="true" type="button">做明信片</button><button id="book" aria-pressed="false" type="button">翻立体书</button></div>
+   <section id="write" aria-label="写明信片">
+    <label class="box" for="words"><span>题字</span><input id="words" autocomplete="off" spellcheck="false" maxlength="64" placeholder="最多八个字" value="桥头等你" aria-describedby="prompt-count"><output id="prompt-count" for="words">4 / 8</output></label>
+    <div class="tags" role="group" aria-label="题字示例">
+     <button data-line aria-pressed="true" type="button">桥头等你</button>
+     <button data-line aria-pressed="false" type="button">燕归老屋</button>
+     <button data-line aria-pressed="false" type="button">坐看梅开</button>
+    </div>
+   </section>
+   <section id="read" aria-label="翻动书页" hidden>
+    <div class="pair"><label for="turn">书页</label><output id="degree" for="turn">合上</output></div>
+    <input type="range" min="0" max="48" step="1" id="turn" value="0" disabled>
+    <div class="pair end"><span>合上</span><span>展开</span></div>
+   </section>
+   <div class="actions">
+    <button type="button" id="save" class="primary" disabled>保存图片</button>
+    <button type="button" id="swing" class="primary" disabled hidden>翻开</button>
+    <button type="button" id="watch" class="flat"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M3 2 Q3 0 5 1 L15 7 Q16 8 15 9 L5 15 Q3 16 3 14Z"/></svg>看短片</button>
+   </div>
+   <div id="info" role="status">免费制作，题字只留在本机。</div>
+  </div>
+  <a class="fallback" id="direct" href="film/paper.mp4">看原片 · 14 秒</a>
+ </section>
+</article>
+<section class="words" aria-labelledby="more">
+ <div class="inspire">
+  <h2 id="more">换句题字</h2>
+  <p>这三句来自同一条提问。</p>
+  <details><summary>看原题</summary>
+   <p id="source">给一张南京立体书明信片题字。画面有纸燕、石桥和梅花。写三句四字题字，分别送朋友、家人和自己。不要地名、成语或口号。只输出三行。</p>
+   <a class="line" href="examples/paper.md">核对原答</a>
+  </details>
+ </div>
+ <div class="try">
+  <p>登录易拓后粘贴，发送按量计费。</p>
+  <div class="actions"><button type="button" id="copy" class="flat" hidden>复制原题</button><a id="try" class="primary" href="https://www.yituohub.si/playground" target="_blank" rel="noopener noreferrer">打开易拓 ↗</a></div>
+  <p class="note"><a data-internal data-route="cost.html" href="cost.html?src=share" class="line">试算费用</a>　无需自建密钥</p>
+  <p class="note" id="invite" hidden>含邀请，邀请人可能获奖励。<button id="remove" type="button">去除邀请</button></p>
+  <p class="note" id="author-link" hidden>广告 · <a class="line" href="https://www.yituohub.si/sign-up?aff=6MYA" rel="sponsored nofollow noopener noreferrer" target="_blank">易拓邀请注册 ↗</a>　邀请人可能获奖励。</p>
+ </div>
+</section>
+<details class="making"><summary>制作手记</summary>
+ <p>纸燕是折面拼成的。书要合拢时，先让燕子飞过书口，绕回来落在封面。桥、城楼和塔各自绕着底边转动，塔最后立起。</p>
+ <p>拖动时倒放合书段的 49 个渲染画面。角度取自书脊，合上是 0°。翻到 107°，楼和桥还会继续立起来。</p>
+ <p>短片无旁白。配乐《纸燕衔春》使用 <a class="line" href="https://github.com/sgossner/VSCO-2-CE" target="_blank" rel="noopener noreferrer">VSCO 2 CE</a> 乐器采样。</p>
+</details>
+<footer><span>易拓 AI 自制推广 · AI 辅助三维动画与配乐</span><nav><a data-internal href="jinling.html">冬日金陵</a><a data-internal href="caption.html">精简字幕</a></nav></footer>
+</main>
+<dialog id="cinema" aria-label="播放纸上金陵">
+ <div class="bar"><span>纸上金陵 · 14 秒</span><button type="button" id="back">关闭</button></div>
+ <video width="540" height="960" playsinline controls preload="none" poster="img/paper.webp" aria-label="纸上金陵，音乐为纸燕衔春">
+ <source src="film/paper.mp4" type="video/mp4">
+ <track kind="captions" srclang="zh" label="音乐与画面" src="film/paper.vtt">
+ </video>
+ <div class="bar" id="player"><span id="playing" role="status">配乐《纸燕衔春》</span><button id="retry" type="button" hidden>重试</button><a class="line" href="film/paper.mp4">打开原片</a></div>
+</dialog>
+<div id="toast" role="status"></div>
+<dialog id="manual" aria-label="手动复制"><button id="close" type="button">关闭</button><h2>长按复制</h2><textarea rows="8" readonly aria-label="待复制内容"></textarea></dialog>
+</body>
+</html>

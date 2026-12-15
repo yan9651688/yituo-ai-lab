@@ -216,3 +216,20 @@ window.addEventListener('pagehide',clear)
 render()
 byId('practice').hidden=false
 byId('local').hidden=false
+
+const localPanel=byId('local'),openLocal=byId('work-local')
+if(openLocal){
+  const updatePanel=()=>openLocal.setAttribute('aria-expanded',String(localPanel.open))
+  localPanel.addEventListener('toggle',updatePanel)
+  openLocal.onclick=()=>{
+    stop()
+    localPanel.open=!localPanel.open
+    updatePanel()
+    if(localPanel.open){
+      localPanel.querySelector('summary').focus({preventScroll:true})
+      localPanel.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+    }
+  }
+  updatePanel()
+  openLocal.hidden=false
+}

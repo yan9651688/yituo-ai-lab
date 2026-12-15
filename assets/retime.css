@@ -70,3 +70,9 @@ summary{color:var(--ink);min-height:40px;line-height:30px}
 @media(max-width:360px){.h-links{gap:10px}.pair figure{aspect-ratio:4/5}.workbench{gap:14px;padding-top:12px}.panel h1{font-size:26px}.play-row button{padding-inline:5px}.panel .hint{font-size:14px}.separate pre{font-size:12px}.control-label{margin-top:12px}#caption{font-size:10px}}
 @media(prefers-color-scheme:dark){:root{--amber:#f8ba8c;--rule:#747972}}
 @media(prefers-reduced-motion:no-preference){#play:hover,#save-demo:hover{transform:translateY(-1px)}#sync-text{transition:color .15s ease-out}}
+
+.retime-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.retime-top h1{margin:0}
+#work-local{flex-shrink:0;color:var(--ok);background:var(--good-bg);font-size:14px;min-height:42px;padding:7px 15px;border-radius:24px;font-weight:600}
+#local{scroll-margin-block:20px}
+@media(max-width:360px){#work-local{padding:6px 13px;font-size:13px;min-height:39px}}

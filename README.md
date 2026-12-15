@@ -47,6 +47,12 @@
 
 这也是检查模型的一种办法。先想好哪些信息必须保留、哪些地方不能猜，再看它给出的结果是否经得起追问。
 
+## [纸上金陵 · 做一张明信片](https://yan9651688.github.io/yituo-ai-lab/paper.html?src=github)
+
+一只红纸燕飞出书页，石桥、城门和塔跟着立起来。看 14 秒无旁白短片，拖动书页，换一句题字再存图。制图在浏览器中完成，分享链接不带个人题字。[核对题字原答](examples/paper.md)。
+
+翻页演示按相反顺序抽取合书段 49 个姿态，角度来自原片的书脊旋转值。第 362 帧到第 273 帧之间，封面先展开，随后桥和纸城立起。AI 辅助编写程序与编曲，三维场景与乐曲《纸燕衔春》由代码生成，乐器采样来自 [VSCO 2 CE](https://github.com/sgossner/VSCO-2-CE)（CC0）。
+
 ## [秦淮雪 · 亲手改一段拉镜头](https://yan9651688.github.io/yituo-ai-lab/qinhuai.html?src=github)
 
 [![从一盏红灯退到拱桥外](img/qinhuai.webp)](https://yan9651688.github.io/yituo-ai-lab/qinhuai.html?src=github)
