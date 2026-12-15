@@ -42,5 +42,5 @@ footer{margin:21px 0 30px;flex-wrap:wrap}
  #total{font-size:clamp(27px,8.9vw,37px);margin:6px 0 11px}.rail{height:6px;margin-bottom:11px}.lines,.units{margin:4px 0;font-size:14px}.units{margin-top:9px;padding-top:8px}
  #scope{margin:18px 0 10px}.actions button,.actions a{min-height:45px}footer{display:block}footer span{display:block;margin-top:10px}
 }
-@media(max-width:360px){.links .lab{display:none}.slip{padding-inline:15px}.inputs{gap:9px}.row{gap:6px}.note{font-size:12px}.calculator{margin-top:13px}.inputs label select{font-size:15px}}
+@media(max-width:360px){.links{gap:9px}.links button{font-size:13px;padding:5px 8px}.links .lab{font-size:13px;white-space:nowrap}header{gap:5px}header .brand{font-size:16px;gap:4px}.slip{padding-inline:15px}.inputs{gap:9px}.row{gap:6px}.note{font-size:12px}.calculator{margin-top:13px}.inputs label select{font-size:15px}}
 @media(prefers-color-scheme:dark){body{--base:#143e37}.right .actions .primary{background:#b3e5d0;color:#132a24}#error{color:#ffab89}}

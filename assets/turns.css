@@ -1,0 +1,86 @@
+:root{--leaf:#147158;--blue:#326ea2;--clay:#b85229}
+header,main{width:min(1050px,91%);font-variant-numeric:tabular-nums}
+header{height:82px}
+.pages,.spread,footer,.key{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pages{gap:24px;color:var(--dim);font-weight:520}
+.pages>*{min-height:40px}
+.pages>*:hover,.methods a:hover,footer a:hover{color:var(--ok)}
+#app{display:grid;grid-template-columns:.94fr 1fr;align-items:start;gap:clamp(36px,6vw,94px);padding:clamp(34px,4.9vw,68px) 0 35px}
+.control,.results{min-width:0}
+h1{font-size:clamp(34px,4vw,46px)}
+h2{font-size:17px}
+.hint{margin-top:12px;font-size:17px}
+#reset{font-size:14px;min-width:66px;min-height:44px;color:var(--ok)}
+.dial{margin:33px 0 15px;border-top:1px solid var(--hair);padding-top:23px}
+label{display:block;min-width:0;font-size:15px;font-weight:560}
+#count{width:auto;padding:0;border:0;background:transparent;margin:0;min-width:72px;text-align:right;color:var(--ok);font-weight:670;font-size:20px}
+#n{height:42px;width:100%;padding:0;accent-color:var(--ok);cursor:pointer;margin:1px 0 0}
+.split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.split input,select{margin:7px 0 0;border:1px solid var(--hair);color:var(--ink);background:var(--paper);width:100%;height:47px;line-height:1.25;font-family:inherit;font-size:17px;font-weight:510;padding:0 12px;border-radius:11px}
+.select{margin-top:21px}
+select{font-size:16px}
+.sub{font-size:13px;margin-top:7px;color:var(--dim)}
+#error{color:var(--clay);font-size:14px;margin-top:4px}
+[aria-invalid=true]{border-color:var(--clay)!important}
+.paper{padding:28px 32px 24px;border-radius:24px;box-shadow:inset 0 0 0 1px var(--hair);background:var(--paper)}
+.bar{display:flex;border-radius:6px;background:var(--tint);height:19px;overflow:hidden;margin-top:14px}
+.bar i{flex-basis:0;min-width:0}
+.sys{background:var(--blue)}.ask{background:var(--leaf)}.history{background:var(--clay)}
+.key{flex-wrap:wrap;font-size:14px;gap:4px 9px;margin:10px 0 23px;color:var(--dim)}
+.key i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.key b{color:var(--ink);font-weight:550}
+table{width:100%;font-size:15px;table-layout:auto;line-height:1.3}
+caption{height:1px;width:1px;position:absolute;overflow:hidden;clip-path:inset(100%)}
+th{text-align:right;color:var(--dim);font-weight:510;font-size:14px}
+tr>th:first-child{text-align:left;white-space:nowrap}
+td,td+td{font-family:inherit;text-align:right;font-size:16px;color:var(--ink);font-weight:520}
+td,td+td,th{padding:8px 0}
+tbody th{border-top:1px solid var(--hair)}
+#factor{text-align:right;font-size:16px;font-weight:640;color:var(--ok);margin-top:9px}
+.invalid .bar i{visibility:hidden}
+.actions{margin-top:19px}
+.methods{border-top:1px solid var(--hair)}
+.methods details{margin:0;border-bottom:1px solid var(--hair);padding:9px 0}
+.methods summary{color:var(--ink);width:100%;font-weight:550}
+.methods p{margin:7px 0 13px;max-width:720px;color:var(--dim);overflow-wrap:anywhere}
+footer{margin-top:20px;font-size:13px;flex-wrap:wrap}
+#waiting{margin:48px 0}
+@media(max-width:840px){
+ header,main{width:min(92%,576px)}
+ header{height:64px;padding:0;flex-wrap:nowrap}
+ .pages{font-size:14px;gap:16px}
+ #app{grid-template-columns:1fr;gap:16px;padding:15px 0 24px}
+ h1{font-size:31px}
+ .hint{font-size:15px;margin-top:1px}
+ .dial{margin:12px 0 5px;padding-top:8px}
+ .split{gap:9px}
+ .split input,select{height:43px;margin-top:4px;padding:0 9px;font-size:16px}
+ .select{display:flex;align-items:center;gap:12px;margin-top:9px;white-space:nowrap}
+ .select select{min-width:0}
+ .sub{margin-top:4px}
+ .paper{padding:18px 20px;border-radius:18px}
+ .bar{height:15px;margin-top:9px}
+ .key{margin:7px 0 12px;font-size:13px}
+ td,td+td,th{font-size:14px;padding:5px 0}
+ #factor{font-size:15px;margin-top:8px}
+ .actions{margin-top:13px}
+ label{font-size:14px}
+ .note{margin-top:7px}
+}
+@media(max-width:369px){
+ .pages{font-size:13px;gap:12px}
+ .pages button{font-size:13px}
+ header .brand{font-size:16px;gap:5px}
+ header img{width:28px;height:28px}
+ header{height:56px}
+ .split{gap:7px}
+ .paper{padding:15px 12px}
+ .sub,.key{font-size:12px}
+ .key{gap:4px 5px}
+ .key i{margin-right:3px}
+ td,td+td{font-size:13px}
+ .select select{padding:0 5px}
+ .actions{font-size:15px}
+ #factor{font-size:14px}
+}
+@media(prefers-color-scheme:dark){:root{--blue:#8dbbec;--leaf:#6bccac;--clay:#f09f6d}}
