@@ -1,0 +1,25 @@
+.partners{max-width:940px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,7vw,120px);align-items:center;margin:clamp(36px,7vh,80px) auto}
+.partners h1{font-size:clamp(32px,4vw,50px)}
+.form{min-width:0;max-width:490px}
+.paper{aspect-ratio:3/4;overflow:hidden;border-radius:9px;background:var(--tint);width:100%;position:relative;box-shadow:var(--shadow)}
+.paper canvas{display:block;width:100%;height:100%}
+.paper.loading:after,.paper.empty:after{position:absolute;inset:46% 0 auto;text-align:center;content:"正在制作…";color:var(--dim)}
+.paper.empty:after{content:"海报预览"}
+#invite-url{min-width:0;padding-right:60px}
+.fieldrow{position:relative}
+#clear{position:absolute;inset:0 7px 0 auto;padding-inline:6px;font-size:14px}
+.labelrow{margin-top:28px;display:flex;align-items:center;justify-content:space-between}
+.labelrow label{margin:0}
+.labelrow span{color:var(--dim);margin-left:8px;font-weight:400;font-size:13px}
+#validation,#poster-state{font-size:14px}
+#validation:not(:empty),#poster-state:not(:empty){padding-top:8px}
+#save:disabled{cursor:default;opacity:.55}
+.partners .actions{margin-top:25px}
+.partners .primary{margin-top:0;width:auto}
+#generated{font-size:14px}
+@media(max-width:760px){
+ .partners{display:flex;flex-direction:column-reverse;width:min(92%,490px);gap:22px;margin:28px auto 30px}
+ .form{width:100%}.partners label[for="topic"],.labelrow{margin-top:17px}
+ .form .hint{margin-top:4px}.partners .actions{margin-top:16px}
+ .paper{width:clamp(195px,32svh,360px);max-width:98%}
+}

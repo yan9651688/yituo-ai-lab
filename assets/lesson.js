@@ -33,23 +33,42 @@
   $('#close').onclick=()=>$('#manual').close();
   if (page==='partner') {
     const field=$('#invite-url'), note=$('#validation'), result=$('#generated');
-    function clear() { note.textContent='';result.textContent='';result.hidden=true }
-    field.addEventListener('input',clear);
-    $('#topic').addEventListener('change',clear);
-    $('#generate').onclick=async()=>{
-      clear();
+    const clear=$('#clear'), button=$('#generate'), info=$('#privacy'), topic=$('#topic');
+    function link(source) {
       const raw=field.value.trim();
       const match=raw.match(/^https:\/\/www\.yituohub\.si\/sign-up\?aff=([a-zA-Z0-9]{4})$/);
-      if(!match) { note.textContent='请使用易拓「邀请用户」里的完整链接。';field.focus();return }
-      const file=$('#topic').value;
-      if (![...routes,'river.html','jinling.html'].includes(file))return;
-      const target=new URL(file,shareRoot);
-      target.searchParams.set('src','partner');
-      target.hash='invite='+match[1];
-      result.textContent=target.href;result.hidden=false;
-      await copy(target.href,'邀请链接已复制');
+      if(raw&&!match)return;
+      if (![...routes,'river.html','jinling.html'].includes(topic.value))return;
+      const target=new URL(topic.value,shareRoot);
+      target.searchParams.set('src',match?'partner':source);
+      if(match)target.hash='invite='+match[1];
+      return target.href;
+    }
+    let signature;
+    function refresh(event){
+      const current=topic.value+'|'+field.value;
+      if(event?.type==='change'&&current===signature)return;
+      signature=current;
+      if(result.textContent!==link('share')){result.hidden=true;result.textContent=''}
+      clear.hidden=!field.value.length;button.textContent=field.value.trim()?'复制邀请':'复制链接';
+      const url=link('qr');
+      note.textContent=url?'':'请粘贴易拓的完整邀请链接。';
+      info.textContent=field.value.trim()&&url?'海报含邀请，注册由对方选择。':'仅在本机生成，请勿输入密钥。';
+      document.dispatchEvent(new CustomEvent('poster-refresh',{detail:{url,file:topic.value}}));
+    }
+    document.addEventListener('poster-ready',refresh);
+    field.addEventListener('input',refresh);
+    field.addEventListener('change',refresh);
+    topic.addEventListener('change',refresh);
+    clear.onclick=()=>{field.value='';refresh();field.focus()};
+    button.onclick=async()=>{
+      const url=link('share');
+      if(!url){refresh();field.focus();return}
+      result.textContent=url;result.hidden=false;
+      await copy(url,field.value.trim()?'邀请链接已复制':'练习链接已复制');
     };
-    return;
+    window.addEventListener('pageshow',refresh);
+    refresh();return;
   }
   const invitation=new URLSearchParams(here.hash.slice(1)).get('invite')||'';
   let code=invitePattern.test(invitation)?invitation:'';

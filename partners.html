@@ -2,14 +2,25 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'self'; style-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>邀请朋友练习 · 易拓 AI 练习册</title><meta name="description" content="在本机生成带有易拓邀请码的练习链接。">
+<title>分享练习 · 易拓 AI 练习册</title><meta name="description" content="本机生成练习链接和海报，邀请自选。">
 <link rel="canonical" href="https://yan9651688.github.io/yituo-ai-lab/partners.html"><link rel="icon" href="img/yituo.png">
-<meta property="og:title" content="邀请朋友练习 · 易拓 AI"><meta property="og:description" content="在本机生成带有易拓邀请码的练习链接。"><meta property="og:image" content="https://yan9651688.github.io/yituo-ai-lab/img/labels.webp"><meta property="og:type" content="website"><meta property="og:url" content="https://yan9651688.github.io/yituo-ai-lab/partners.html">
-<link rel="stylesheet" href="assets/guide.css"><script src="assets/lesson.js" defer></script></head>
+<meta property="og:title" content="分享练习 · 易拓 AI"><meta property="og:description" content="本机生成练习链接和海报，邀请自选。"><meta property="og:image" content="https://yan9651688.github.io/yituo-ai-lab/img/labels.webp"><meta property="og:type" content="website"><meta property="og:url" content="https://yan9651688.github.io/yituo-ai-lab/partners.html">
+<link rel="stylesheet" href="assets/guide.css"><script src="assets/lesson.js" defer></script><link rel="stylesheet" href="assets/poster.css"><script type="module" src="assets/poster.js"></script></head>
 <body data-page="partner" data-photo="labels"><header><a class="brand" href="index.html"><img src="img/yituo.png" width="34" height="34" alt="">易拓 AI</a><a href="index.html">返回练习</a></header>
-<main class="partners"><h1>邀请练习</h1><p>给朋友发一道能动手试的题。</p>
-<label for="invite-url">易拓邀请链接</label><input spellcheck="false" id="invite-url" autocomplete="off" type="url" placeholder="粘贴完整邀请链接"><a class="minor" href="https://www.yituohub.si/aff-invitees" target="_blank" rel="noopener noreferrer">查看邀请链接 ↗</a><p class="note">仅在本机解析，请勿粘贴密钥。</p>
-<label for="topic">选一道题</label><select id="topic"><option value="index.html">接龙改单</option><option value="excel.html">发货对账</option><option value="reply.html">客户改稿</option><option value="jinling.html">冬日金陵</option><option value="river.html">一篙入秋</option></select>
-<button class="primary" id="generate">复制邀请</button><p id="validation" role="status"></p>
-<output hidden id="generated"></output><p class="note">新用户自主选择，归属以易拓记录为准。</p><noscript>请开启脚本后再生成邀请。</noscript></main><div id="toast" role="status"></div><dialog id="manual" aria-label="手动复制"><button id="close">关闭</button><h2>长按复制</h2><textarea rows="10" readonly aria-label="待复制内容"></textarea></dialog>
+<main class="partners">
+<section class="paper" id="paper" aria-label="海报预览" hidden>
+<canvas id="art" width="1080" height="1440" role="img" aria-label="练习海报"></canvas>
+</section>
+<section class="form">
+<h1>分享练习</h1><p class="hint">朋友扫码就能试。</p>
+<label for="topic">选个主题</label>
+<select id="topic"><option value="index.html">接龙改单</option><option value="excel.html">发货对账</option><option value="reply.html">客户改稿</option><option value="jinling.html">冬日金陵</option><option value="river.html">一篙入秋</option></select>
+<div class="labelrow"><label for="invite-url">邀请链接<span>邀请人可能获奖励</span></label><a class="minor" href="https://www.yituohub.si/aff-invitees" target="_blank" rel="noopener noreferrer">查看邀请 ↗</a></div>
+<div class="fieldrow"><input spellcheck="false" id="invite-url" autocomplete="off" type="url" placeholder="选填，留空为普通分享"><button id="clear" hidden>清除</button></div>
+<p class="note" id="privacy">仅在本机生成，请勿输入密钥。</p>
+<p id="validation" role="status"></p>
+<div class="actions"><button class="primary" id="generate">复制链接</button><button id="save" hidden>保存海报</button></div>
+<p id="poster-state" role="status" class="note"></p>
+<output hidden id="generated"></output><p class="note">仅在允许分享链接的渠道使用。</p>
+<noscript>请开启脚本后再生成海报。</noscript></section></main><div id="toast" role="status"></div><dialog id="manual" aria-label="手动复制"><button id="close">关闭</button><h2>长按复制</h2><textarea rows="10" readonly aria-label="待复制内容"></textarea></dialog>
 </body></html>
