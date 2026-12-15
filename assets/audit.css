@@ -76,7 +76,8 @@ output{font-weight:650;overflow-wrap:anywhere}
 #links{padding:21px 25px;margin-top:15px}
 #links button{margin-left:.6em;text-decoration:underline;text-underline-offset:4px}
 #credit-note a{margin-left:.4em}
-footer{margin:27px auto 52px}
+footer{margin:27px auto 52px;flex-wrap:wrap}
+footer a{white-space:nowrap}
 video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0c3037;border-radius:12px;margin:0 auto 13px}
 #toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,10px);max-width:92vw;padding:14px 20px;background:var(--ink);color:var(--paper);border-radius:21px;pointer-events:none;opacity:0;transition:transform .16s,opacity .16s;z-index:4}
 #toast.on{opacity:1;transform:translate(-50%,0)}

@@ -132,7 +132,11 @@ python3 -B -m unittest discover -s examples -p test_request_cost.py
 
 [多轮用量海报](https://yan9651688.github.io/yituo-ai-lab/partners.html?topic=turns)比较十轮输入。[单次查账海报](https://yan9651688.github.io/yituo-ai-lab/partners.html?topic=audit)给出四条模拟日志，扫码勾选和这次任务有关的费用。
 
-想把题发给同事，可以直接点「分享练习」。已有易拓邀请链接的用户也可以[制作邀请练习](https://yan9651688.github.io/yituo-ai-lab/partners.html)。也可选题并保存带二维码的海报，面向允许外链的场合。留空可做普通分享。填入自己的邀请链接后，海报会标示邀请人可能得到奖励。分享时请说明邀请关系。接收方可去除邀请。浏览器允许时，当前标签页会记住已去除的四位邀请码，后退也不会重新显示。禁用存储时只清除当前页面和后续链接。普通分享不带邀请码，注册归属以易拓记录为准。
+想分享一段冬景？[冬日金陵](https://yan9651688.github.io/yituo-ai-lab/partners.html?topic=jinling)讲雪水转场，[秦淮雪](https://yan9651688.github.io/yituo-ai-lab/partners.html?topic=qinhuai)让人自己拉镜头，[纸上金陵](https://yan9651688.github.io/yituo-ai-lab/partners.html?topic=paper)可以做明信片。
+
+点「制作海报」会选中当前主题。「系列海报」从该系列第一题开始。在[海报页](https://yan9651688.github.io/yituo-ai-lab/partners.html)留空即可普通分享，「预览练习」也不带邀请码。想带邀请时，请填自己的完整邀请链接。离开页面会清空输入。请在允许分享链接的场合注明邀请人可能获奖励。
+
+接收方可去除邀请。浏览器允许时，当前标签页会记住已去除的四位邀请码，后退也不会重新显示。禁用存储时只清除当前页面和后续链接。注册归属以易拓记录为准。
 
 [怎样核对新用户赠额](examples/credits.md) · 先查余额，再核对一笔对话用量。只适用于说明中的指定邀请，不代表所有邀请。
 

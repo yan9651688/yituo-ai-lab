@@ -37,8 +37,14 @@
   if (page==='partner') {
     const field=$('#invite-url'), note=$('#validation'), result=$('#generated');
     const clear=$('#clear'), button=$('#generate'), info=$('#privacy'), topic=$('#topic');
-    const requested=here.searchParams.get('topic');
-    if(['cost','turns','audit','cache'].includes(requested))topic.value=requested+'.html';
+    const preview=$('#topic-preview');
+    const topics=new Set(Array.from(topic.options,o=>o.value).filter(s=>/^[a-z]+\.html$/.test(s)));
+    function requestedTopic(){
+      const keys=new URL(location.href).searchParams.getAll('topic');
+      const candidate=keys.length===1?keys[0]+'.html':'';
+      return topics.has(candidate)?candidate:'index.html';
+    }
+    topic.value=requestedTopic();
     const films={
       'cache.html':{name:'金陵雪夜',id:'cache',duration:'24 秒',size:['9.2','13.9']},
       'audit.html':{name:'只问了一句',id:'audit',duration:'26 秒',size:['9.0','9.6']}
@@ -67,7 +73,7 @@
       const raw=field.value.trim();
       const match=raw.match(/^https:\/\/www\.yituohub\.si\/sign-up\?aff=([a-zA-Z0-9]{4})$/);
       if(raw&&!match)return;
-      if (![...routes,'river.html','jinling.html','ledger.html','retime.html','qinhuai.html','paper.html','cost.html','turns.html','audit.html','cache.html'].includes(topic.value))return;
+      if(!topics.has(topic.value))return;
       const target=new URL(topic.value,shareRoot);
       target.searchParams.set('src',match?'partner':source);
       if(match)target.hash='invite='+match[1];
@@ -79,17 +85,24 @@
       if(event?.type==='change'&&current===signature)return;
       signature=current;
       selectFilm();
+      if(preview)preview.href=(topics.has(topic.value)?topic.value:'index.html')+'?src=share';
       if(result.textContent!==link('share')){result.hidden=true;result.textContent=''}
       clear.hidden=!field.value.length;button.textContent=field.value.trim()?'复制邀请':'复制链接';
       const url=link('qr');
       note.textContent=url?'':'请粘贴易拓的完整邀请链接。';
-      info.textContent=field.value.trim()&&url?'海报含邀请，注册由对方选择。':'仅在本机生成，请勿输入密钥。';
+      info.textContent=field.value.trim()&&url?'海报含邀请，离开此页清空输入。':'仅在本机生成，请勿输入密钥。';
       document.dispatchEvent(new CustomEvent('poster-refresh',{detail:{url,file:topic.value}}));
     }
     document.addEventListener('poster-ready',refresh);
     field.addEventListener('input',refresh);
     field.addEventListener('change',refresh);
-    topic.addEventListener('change',refresh);
+    topic.addEventListener('change',event=>{
+      if(topics.has(topic.value)){
+        const key=topic.value.slice(0,-5);
+        try{history.replaceState(history.state,'',location.pathname+'?topic='+key)}catch{}
+      }
+      refresh(event);
+    });
     clear.onclick=()=>{field.value='';refresh();field.focus()};
     button.onclick=async()=>{
       const url=link('share');
@@ -97,7 +110,25 @@
       result.textContent=url;result.hidden=false;
       await copy(url,field.value.trim()?'邀请链接已复制':'练习链接已复制');
     };
-    window.addEventListener('pageshow',refresh);
+    // An invite is supplied by the creator on this page, never by the referring lesson.
+    function resetInvite(){
+      field.value='';
+      result.textContent='';result.hidden=true;
+      const manual=$('#manual');
+      manual.querySelector('textarea').value='';
+      if(manual.open)manual.close();
+      success.classList.remove('on');
+      clearTimeout(hideTimer);
+      signature=undefined;
+    }
+    window.addEventListener('pagehide',resetInvite);
+    window.addEventListener('pageshow',event=>{
+      if(event.persisted || performance.getEntriesByType?.('navigation')[0]?.type==='back_forward'){
+        resetInvite();
+        topic.value=requestedTopic();
+      }
+      refresh();
+    });
     refresh();return;
   }
   const visit=new URL('/playground',origin);
