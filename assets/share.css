@@ -11,3 +11,14 @@ h1{font:650 clamp(38px,4.4vw,56px)/1.2 "Songti SC",STSong,"Noto Serif SC",serif;
 button:disabled{color:var(--dim);cursor:wait}
 @media(max-width:760px){article{display:block;padding:21px 0 36px}article figure{float:right;width:min(22vw,84px);margin:0 0 4px 10px;border-radius:7px}section{width:100%}h1{font-size:32px;letter-spacing:.03em}.hint{font-size:14px}#caption{margin:13px 0 18px;border:0;line-height:1.6;font-size:15px;padding:8px 0}.actions{clear:both}.bar{margin-top:14px;padding-top:8px}.bar button,.bar a{min-height:44px}}
 @media(prefers-color-scheme:dark){body{background:#141a1d}}
+.thread{border-top:1px solid var(--hair);padding:26px 0 44px}
+.thread>*,.thread .actions{max-width:540px;margin-left:auto;margin-right:auto}
+.thread h2{font-size:22px}
+.thread>label{display:block;font-size:14px;font-weight:600}
+#response{white-space:pre-line;user-select:all;overflow-wrap:anywhere;margin-block:18px 22px;line-height:1.65}
+.compose{display:flex;align-items:center;gap:14px}
+.compose input{min-width:0;margin-bottom:0}
+.compose button{min-height:44px;flex-shrink:0}
+.thread .actions{margin-top:14px}
+.thread .note{min-height:21px}
+@media(max-width:430px){.thread{padding-top:20px}#response{font-size:15px}}

@@ -35,3 +35,18 @@ h1{font:650 clamp(42px,4.6vw,64px)/1.15 'Songti SC','STSong','Noto Serif SC',ser
 #chapters button:before{content:"";border-left:7px solid;border-top:5px solid transparent;border-bottom:5px solid transparent;opacity:.68}
 @media(max-width:760px){.cinema{width:clamp(170px,24svh,300px)}.lesson details{margin:3px 0 8px}#chapters button{gap:5px}.lesson .note.cost{margin:0 0 9px}}
 @media(max-width:355px){.note.cost{font-size:12px}.city{gap:8px}}
+/* Author */
+#comment{border-top:1px solid var(--hair);padding-block:26px;scroll-margin-top:10px}
+.from,.respond{display:flex;align-items:center;gap:12px}
+.from h2{font-size:17px;font-weight:625}
+.from img{border-radius:50%}
+.from a{margin-left:auto;color:var(--dim);min-height:42px;font-size:14px}
+.letter{margin:6px 0 0 48px;max-width:660px}
+.letter>p:first-child{font-size:19px;font-weight:600}
+#umbrella{line-height:1.85;margin-top:10px;user-select:all;text-wrap:pretty}
+.respond{gap:20px;color:var(--dim);font-size:15px;margin:6px 0 0}
+.respond>*{min-height:44px}
+.respond button{font-weight:650;color:var(--ink)}
+#author-link{margin-top:4px}
+#author-link a{text-decoration:underline;text-underline-offset:4px;color:var(--ink);min-height:34px}
+@media(max-width:580px){.letter{margin:12px 0 0}.letter>p:first-child{font-size:18px}#comment{padding-block:16px}}

@@ -109,6 +109,18 @@
     url.searchParams.set('src','share');
     copy(url.href,code?'普通分享，不含邀请':page==='jinling'?'已复制短片链接':'已复制练习链接');
   };
+  if(page==='jinling'&&$('#author-link')){
+    // A shared partner link always takes priority. Removing an invite never proposes a replacement.
+    const inviteLink=$('#author-link');
+    function checkAuthor() {
+      inviteLink.hidden=Boolean(invitation)||new URLSearchParams(location.hash.slice(1)).has('invite');
+    }
+    checkAuthor();
+    window.addEventListener('hashchange',checkAuthor);
+    const take=$('#take');
+    take.hidden=false;
+    take.onclick=()=>copy($('#umbrella').textContent,'已复制红伞分镜');
+  }
   if(page==='river'||page==='jinling'){
     const source=new URL($('#case').href);
     source.searchParams.set('utm_source',channel);
