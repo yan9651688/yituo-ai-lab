@@ -2,6 +2,7 @@ import {matrix} from './vendor/qr.js'
 const $=s=>document.querySelector(s)
 const panel=$('#paper'),save=$('#save'),state=$('#poster-state'),poster=$('#art')
 const themes={
+ 'cost.html':['费用试算','输入量是输出量的 5 倍','为什么费用相同？','cost','#f6f3e9','#102442','普通文本，未计缓存和长上下文。'],
  'paper.html':['纸上金陵','一只纸燕，','撑开一座南京。','paper','#faf7ed','#093c3f','翻开书页，题上你的祝福。',.5,.41],
  'qinhuai.html':['秦淮雪','看着那盏灯，','第几秒认出全貌？','qinhuai','#f6f5ef','#14273c','试着改第 8 秒的拉镜头。',.5,.5],
  'index.html':['接龙改单','一人改单，一人减量。','到底要装几盒？','bakery','#f9f3e9','#613119','有人只说了句「照旧」。',.47,.44],
@@ -21,6 +22,44 @@ async function load(path){
  }
  try{return await images.get(path)}catch(e){images.delete(path);throw e}
 }
+// Render a price example using the calculator's dated rates. No requests to a model.
+function costDiagram(c,sans,{asOf,estimate}){
+ const usage=estimate(0,0,10000,2000)
+ const {g}=usage
+ if(g.name!=='gpt-6.2-sol'||g.route!=='gpt-codex'||g.tier!=='base'||
+    g.input!==4||g.output!==20||usage.share!==.5||usage.credits!==.08||
+    asOf!=='2026-12-15')throw new Error('pricing example needs review')
+ const navy='#102442',blue='#2048ce',orange='#f79b47',paper='#fffcf4'
+ const line=(text,x,y,size,weight,color=navy,align='left')=>{
+  c.fillStyle=color;c.textAlign=align;c.textBaseline='middle'
+  c.font=weight+' '+size+'px '+sans;c.fillText(text,x,y)
+ }
+ c.save()
+ c.fillStyle=navy
+ c.fillRect(60,428,960,636)
+ line(g.name+'  ·  '+g.route+' / '+g.tier,99,482,33,600,paper)
+ line(asOf.replaceAll('-','.'),980,482,30,500,paper,'right')
+ c.fillStyle=paper
+ c.fillRect(74,529,932,521)
+ const col=(x,which,n,price,accent)=>{
+  line(which,x,582,32,600)
+  line(n.toLocaleString('en-US'),x,651,68,700)
+  c.fillStyle=accent
+  const units=n/2000
+  for(let j=0;j<units;j++)c.fillRect(x+j*79,703,72,32)
+  line('每百万 '+price+' 额度',x,784,33,500)
+  c.fillStyle='#c5cacc';c.fillRect(x,824,388,2)
+  line((n*price/1000000).toFixed(2),x,891,80,720)
+  line('额度',x+199,905,33,560)
+ }
+ col(119,'输入 token',10000,g.input,blue)
+ col(577,'输出 token',2000,g.output,orange)
+ c.fillStyle=blue;c.fillRect(119,950,418,16)
+ c.fillStyle=orange;c.fillRect(547,950,418,16)
+ line('合计 '+usage.credits+' 站内额度',540,1010,36,650,navy,'center')
+ c.restore()
+}
+
 function paint(t,url,photo,brand,lamp){
  const [tag,a,b,art,paper,ink,detail,fx,fy]=t
  const out=document.createElement('canvas')
@@ -50,7 +89,9 @@ function paint(t,url,photo,brand,lamp){
   const cw=w*scale,ch=h*scale
   c.drawImage(img,(img.width-cw)*fx,(img.height-ch)*fy,cw,ch,x,y,w,h)
  }
- if(art==='cue'){
+ if(art==='cost'){
+  costDiagram(c,sans,photo)
+ }else if(art==='cue'){
   frame(photo,60,y,474,523,fx,fy)
   frame(lamp,546,y,474,523,.5,.43)
   type('16.8 秒　字幕出现',60,1016,37,550,464,'left',sans)
@@ -64,10 +105,10 @@ function paint(t,url,photo,brand,lamp){
  }
  const invite=url.includes('#invite=')
  c.fillStyle=ink;c.globalAlpha=.24;c.fillRect(60,1095,960,2);c.globalAlpha=1
- type(art==='paper'?'扫码做明信片':art==='cue'?'扫码对齐这一秒':tag==='两表核对'?'扫码试对账':film?'扫码看拆解':'扫码试一题',60,1195,56,660,620,'left',sans)
+ type(art==='cost'?'扫码改数试算':art==='paper'?'扫码做明信片':art==='cue'?'扫码对齐这一秒':tag==='两表核对'?'扫码试对账':film?'扫码看拆解':'扫码试一题',60,1195,56,660,620,'left',sans)
  type(detail,60,1273,36,530,620,'left',sans)
  type(invite?'含邀请，邀请人可能获奖励。':art==='paper'?'免登录存图，输入只留在本机。':'免登录看示例，易拓 AI 模型另计费。',60,1347,29,440,620,'left',sans)
- type(['qinhuai','paper'].includes(art)?'广告 · 易拓 AI 自有推广 · AI 辅助三维动画':invite?'广告 · AI 生成画面 · 易拓 AI 模型另计费':'广告 · 易拓 AI 自有推广 · AI 生成画面',60,1396,24,440,620,'left',sans)
+ type(art==='cost'?'广告 · 易拓 AI 模型按量计费 · 以账单为准':['qinhuai','paper'].includes(art)?'广告 · 易拓 AI 自有推广 · AI 辅助三维动画':invite?'广告 · AI 生成画面 · 易拓 AI 模型另计费':'广告 · 易拓 AI 自有推广 · AI 生成画面',60,1396,24,440,620,'left',sans)
  const q=matrix(url),unit=Math.floor(320/(q.size+8)),total=(q.size+8)*unit
  const x0=1020-total,y0=1267-Math.floor(total/2)
  c.fillStyle='#fff';c.fillRect(x0,y0,total,total)
@@ -87,7 +128,7 @@ async function render({url,file}){
  panel.className='paper loading';panel.hidden=false;panel.setAttribute('aria-busy','true')
  try{
   const timing=t[3]==='cue'
-  const [img,logo,lamp]=await Promise.all([load('img/'+t[3]+(timing?'.jpg':'.webp')),load('img/yituo.png'),timing?load('img/cue-lamp.jpg'):null])
+  const [img,logo,lamp]=await Promise.all([t[3]==='cost'?import('./cost-core.mjs'):load('img/'+t[3]+(timing?'.jpg':'.webp')),load('img/yituo.png'),timing?load('img/cue-lamp.jpg'):null])
   if(id!==count)return
   const out=paint(t,url,img,logo,lamp)
   const blob=await new Promise(resolve=>out.toBlob(resolve,'image/png'))
@@ -95,7 +136,8 @@ async function render({url,file}){
   if(id!==count)return
   ready={blob,name:t[0]+'-'+(url.includes('#invite=')?'含邀请':'普通分享')+'.png'}
   poster.getContext('2d').drawImage(out,0,0)
-  poster.setAttribute('aria-label',t[0]+'，'+t[1]+t[2]+(url.includes('#invite=')?'含邀请':'普通分享'))
+  const cost=t[3]==='cost'?'本例输出单价是输入的 5 倍，两项各花 0.04 额度，合计 0.08 站内额度。':''
+  poster.setAttribute('aria-label',t[0]+'，'+t[1]+t[2]+cost+(url.includes('#invite=')?'含邀请':'普通分享'))
   panel.setAttribute('aria-label','海报预览');panel.className='paper'
   save.disabled=false
  }catch{
