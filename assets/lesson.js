@@ -30,7 +30,10 @@
       return false;
     }
   }
-  $('#close').onclick=()=>$('#manual').close();
+  $('#close').onclick=()=>{
+    const d=$('#manual');
+    if(typeof d.close==='function')d.close();else d.removeAttribute('open');
+  };
   if (page==='partner') {
     const field=$('#invite-url'), note=$('#validation'), result=$('#generated');
     const clear=$('#clear'), button=$('#generate'), info=$('#privacy'), topic=$('#topic');
@@ -38,7 +41,7 @@
       const raw=field.value.trim();
       const match=raw.match(/^https:\/\/www\.yituohub\.si\/sign-up\?aff=([a-zA-Z0-9]{4})$/);
       if(raw&&!match)return;
-      if (![...routes,'river.html','jinling.html'].includes(topic.value))return;
+      if (![...routes,'river.html','jinling.html','ledger.html','retime.html'].includes(topic.value))return;
       const target=new URL(topic.value,shareRoot);
       target.searchParams.set('src',match?'partner':source);
       if(match)target.hash='invite='+match[1];
@@ -70,59 +73,69 @@
     window.addEventListener('pageshow',refresh);
     refresh();return;
   }
-  const invitation=new URLSearchParams(here.hash.slice(1)).get('invite')||'';
-  let code=invitePattern.test(invitation)?invitation:'';
-  document.querySelectorAll('[data-internal]').forEach(a=>{
-    const next=new URL(a.getAttribute('href'),location.href);
-    if (next.pathname.endsWith('/partners.html')) return;
-    if(known.has(src)) next.searchParams.set('src',channel);
-    if(code)next.hash='invite='+code;
-    a.href=next.href;
-  });
   const visit=new URL('/playground',origin);
   visit.search=new URLSearchParams({utm_source:channel,utm_medium:'workshop',utm_campaign:'practice',utm_content:page});
-  if(code) {
-    $('#invite').hidden=false;
+  let code='', sawInvitation=false;
+  const invitationBox=$('#invite');
+  const invitationLink=document.createElement('a');
+  const divider=document.createTextNode(' · ');
+  invitationLink.textContent='接受邀请注册';
+  invitationLink.target='_blank';
+  invitationLink.rel='noopener noreferrer';
+  const internal=[...document.querySelectorAll('[data-internal]')].map(a=>[a,a.getAttribute('href')]);
+  function syncInvitation() {
+    const values=new URLSearchParams(location.hash.slice(1)).getAll('invite');
+    if(values.length)sawInvitation=true;
+    code=values.length===1&&invitePattern.test(values[0])?values[0]:'';
+    // No fallback to the author's link if the visitor arrived via someone else.
+    if($('#author-link'))$('#author-link').hidden=sawInvitation;
+    internal.forEach(([a,url])=>{
+      const next=new URL(url,location.href);
+      if (next.pathname.endsWith('/partners.html')) return;
+      if(known.has(src)) next.searchParams.set('src',channel);
+      if(code)next.hash='invite='+code;
+      a.href=next.href;
+    });
+    invitationBox.hidden=!code;
+    if(!code){
+      invitationLink.removeAttribute('href');
+      invitationLink.remove();
+      divider.remove();
+      return;
+    }
     // Do not set an affiliate code on page view. Only pass it on an explicit invitation sign-up.
     const reg=new URL('/sign-up',origin);
     reg.searchParams.set('aff',code);
     reg.searchParams.set('redirect',visit.pathname+visit.search);
-    const link=document.createElement('a');
-    link.href=reg.href;link.textContent='接受邀请注册';link.target='_blank';link.rel='noopener noreferrer';
-    $('#invite').prepend(link,' · ');
-    $('#remove').onclick=()=>{
-      code='';
-      const no=new URL(location.href);
-      no.hash='';
-      history.replaceState(null,'',no.href);
-      document.querySelectorAll('[data-internal]').forEach(a=>{a.hash=''});
-      $('#invite').hidden=true;
-      link.remove();
-      alertUser('已去除邀请');
-    };
+    invitationLink.href=reg.href;
+    if(!invitationLink.isConnected)invitationBox.prepend(invitationLink,divider);
   }
+  window.addEventListener('hashchange',syncInvitation);
+  window.addEventListener('pageshow',syncInvitation);
+  syncInvitation();
+  $('#remove').onclick=()=>{
+    const no=new URL(location.href);
+    no.hash='';
+    history.replaceState(null,'',no.href);
+    syncInvitation();
+    alertUser('已去除邀请');
+  };
   $('#try').href=visit.href;
   const share=$('[data-share]');
   share.hidden=false;
   share.onclick=()=>{
-    const url=new URL(['river','jinling','ledger'].includes(page)?page+'.html':routes[messages.indexOf(page)],shareRoot);
+    const url=new URL(['river','jinling','ledger','retime'].includes(page)?page+'.html':routes[messages.indexOf(page)],shareRoot);
     url.searchParams.set('src','share');
     copy(url.href,code?'普通分享，不含邀请':page==='jinling'?'已复制短片链接':page==='ledger'?'分享链接不含你的表格':'已复制练习链接');
   };
-  if(page==='ledger'){
+  if(page==='ledger'||page==='retime'){
     const button=$('#copy')
     button.hidden=false
-    button.onclick=()=>copy($('#source').textContent,'已复制虚构例题')
+    button.onclick=()=>copy($('#source').textContent,page==='ledger'?'已复制虚构例题':'已复制片中例题，未含个人字幕')
     return
   }
   if(page==='jinling'&&$('#author-link')){
     // A shared partner link always takes priority. Removing an invite never proposes a replacement.
-    const inviteLink=$('#author-link');
-    function checkAuthor() {
-      inviteLink.hidden=Boolean(invitation)||new URLSearchParams(location.hash.slice(1)).has('invite');
-    }
-    checkAuthor();
-    window.addEventListener('hashchange',checkAuthor);
     const take=$('#take');
     take.hidden=false;
     take.onclick=()=>copy($('#umbrella').textContent,'已复制红伞分镜');

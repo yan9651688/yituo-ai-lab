@@ -4,6 +4,8 @@ const panel=$('#paper'),save=$('#save'),state=$('#poster-state'),poster=$('#art'
 const themes={
  'index.html':['接龙改单','一人改单，一人减量。','到底要装几盒？','bakery','#f9f3e9','#613119','有人只说了句「照旧」。',.47,.44],
  'excel.html':['发货对账','单号 0007 和 7，','能算同一单吗？','labels','#ecf1ed','#0b453a','两张表里，还有一单重复了。',.5,.85],
+ 'ledger.html':['两表核对','两张表各有 20 件，','只对上了 1 单？','labels','#f5f2e8','#383321','点开单号，看看差在哪一行。',.5,.85],
+ 'retime.html':['字幕校时','字幕先到了，','鱼灯还没入画。','cue','#f8f1e8','#462620','用《冬日金陵》试一试。',.5,.46],
  'reply.html':['客户改稿','「用上周拍的。」','可上周拍了两套。','client','#fff8de','#362610','主图和交期，该怎么问？',.5,.47],
  'jinling.html':['冬日金陵','一滴雪水，','把白天剪到夜里。','jinling-steps','#f4f4f2','#1b2d39','回放水滴、涟漪和鱼灯。',.53,.52],
  'river.html':['一篙入秋','小船往前走，','水纹怎么往后散？','river3','#f7f0dc','#273b32','从远山到归舟，亲手拆成四层。',.54,.70]
@@ -17,7 +19,7 @@ async function load(path){
  }
  try{return await images.get(path)}catch(e){images.delete(path);throw e}
 }
-function paint(t,url,photo,brand){
+function paint(t,url,photo,brand,lamp){
  const [tag,a,b,art,paper,ink,detail,fx,fy]=t
  const out=document.createElement('canvas')
  out.width=1080;out.height=1440
@@ -32,7 +34,7 @@ function paint(t,url,photo,brand){
  }
  const sans='"PingFang SC","Microsoft YaHei",sans-serif'
  const serif='"Songti SC","Noto Serif SC",serif'
- const film=['jinling-steps','river3'].includes(art)
+ const film=['jinling-steps','river3','cue'].includes(art)
  c.drawImage(brand,60,49,56,56)
  type('易拓 AI',132,78,37,650,320,'left',sans)
  type(tag,1020,78,35,520,320,'right',sans)
@@ -46,7 +48,12 @@ function paint(t,url,photo,brand){
   const cw=w*scale,ch=h*scale
   c.drawImage(img,(img.width-cw)*fx,(img.height-ch)*fy,cw,ch,x,y,w,h)
  }
- frame(photo,60,y,w,h,fx,fy)
+ if(art==='cue'){
+  frame(photo,60,y,474,523,fx,fy)
+  frame(lamp,546,y,474,523,.5,.43)
+  type('16.8 秒　字幕出现',60,1016,37,550,464,'left',sans)
+  type('17.8 秒　鱼灯入画',546,1016,37,550,464,'left',sans)
+ }else frame(photo,60,y,w,h,fx,fy)
  if(art==='jinling-steps'){
   const cue=(x,t,s)=>{type(t,x,967,30,540,240,'left',sans);type(s,x,1026,38,650,250,'left',serif)}
   cue(63,'12.77 秒','檐下一滴水')
@@ -55,7 +62,7 @@ function paint(t,url,photo,brand){
  }
  const invite=url.includes('#invite=')
  c.fillStyle=ink;c.globalAlpha=.24;c.fillRect(60,1095,960,2);c.globalAlpha=1
- type(film?'扫码看拆解':'扫码试一题',60,1195,56,660,620,'left',sans)
+ type(art==='cue'?'扫码对齐这一秒':tag==='两表核对'?'扫码试对账':film?'扫码看拆解':'扫码试一题',60,1195,56,660,620,'left',sans)
  type(detail,60,1273,36,530,620,'left',sans)
  type(invite?'含邀请，邀请人可能获奖励。':'免登录看示例，易拓 AI 模型另计费。',60,1347,29,440,620,'left',sans)
  type(invite?'广告 · AI 生成画面 · 易拓 AI 模型另计费':'广告 · 易拓 AI 自有推广 · AI 生成画面',60,1396,24,440,620,'left',sans)
@@ -77,9 +84,10 @@ async function render({url,file}){
  inputs={url,file}
  panel.className='paper loading';panel.hidden=false;panel.setAttribute('aria-busy','true')
  try{
-  const [img,logo]=await Promise.all([load('img/'+t[3]+'.webp'),load('img/yituo.png')])
+  const timing=t[3]==='cue'
+  const [img,logo,lamp]=await Promise.all([load('img/'+t[3]+(timing?'.jpg':'.webp')),load('img/yituo.png'),timing?load('img/cue-lamp.jpg'):null])
   if(id!==count)return
-  const out=paint(t,url,img,logo)
+  const out=paint(t,url,img,logo,lamp)
   const blob=await new Promise(resolve=>out.toBlob(resolve,'image/png'))
   if(!blob)throw new Error('missing file')
   if(id!==count)return
