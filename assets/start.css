@@ -1,0 +1,102 @@
+/* A small paper order, with the worked answer visible without any scripts. */
+header,main{width:min(92%,1040px)}
+header{height:80px;gap:1rem}
+header nav{gap:24px;width:auto;align-items:center}
+header nav a,header nav button{padding:0;min-height:44px;white-space:nowrap}
+header nav a:hover,header nav button:hover{color:var(--ok);background:none}
+.exercise{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);grid-template-areas:"question example" "send example";column-gap:clamp(40px,6.7vw,104px);row-gap:24px;padding:clamp(36px,6.5vw,78px) 0;align-items:center}
+.task{grid-area:question;align-self:end}
+h1{letter-spacing:-.04em;font-size:clamp(38px,4.4vw,55px)}
+.sub{font-size:18px;color:var(--dim);margin:10px 0 28px}
+#source{font-size:clamp(17px,1.4vw,19px);line-height:1.78;text-wrap:pretty}
+#source p+p{margin-top:12px}
+#source p span{display:inline-block;white-space:nowrap}
+#request{font-weight:580}
+#amend{min-height:44px;color:var(--ok);margin-top:6px;font-size:15px;gap:4px;font-weight:550}
+#amend span:first-child{font-size:20px}
+.extra-line{color:var(--ok)}
+.desk{grid-area:example;width:100%;min-width:0;position:relative;isolation:isolate;display:grid;place-items:center;align-self:stretch;overflow:hidden;padding:56px 10%;border-radius:26px;background:radial-gradient(ellipse at 80% 2%,#6b9388,transparent 80%),linear-gradient(125deg,#2e6961,#19463d)}
+.desk::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(0deg,#ebfff808 0 1px,transparent 1px 29px),repeating-linear-gradient(90deg,#ebfff808 0 1px,transparent 1px 29px)}
+.ticket{background:#fffdf6;color:#172e2d;border-radius:3px;padding:32px 8% 19px;box-shadow:0 3px 6px #091c1633,0 24px 42px -13px #001d16a6;width:100%;position:relative;transform:rotate(-2deg);min-width:0}
+.ticket::before{content:"";width:86px;height:28px;background:#f0dfacbc;position:absolute;left:50%;top:0;transform:translate(-50%,-49%) rotate(4deg);clip-path:polygon(2% 0,100% 0,98% 18%,100% 33%,98% 57%,100% 80%,99% 100%,0 100%,2% 78%,0 61%,2% 36%,0 17%)}
+.ticket-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0 18px;border-bottom:2px solid #203833}
+.ticket h2{font:700 clamp(20px,2.2vw,27px)/1.35 "Songti SC","Noto Serif CJK SC",serif;letter-spacing:.03em}
+.ticket-head span{font-size:12px;color:#495954}
+.ticket table{width:100%;font-size:16px;line-height:1.55}
+.ticket th,.ticket td{font:inherit;border:0;padding:12px 0;text-align:right;color:inherit;white-space:nowrap}
+.ticket th:first-child{text-align:left}
+.ticket thead th{color:#53645e;font-size:13px;padding-top:15px;padding-bottom:11px}
+.ticket tr{border-bottom:1px solid #d9e0d8}
+.ticket tbody tr:last-child{border:none}
+#arrival{color:#773515;background:linear-gradient(transparent 54%,#ffe3a5 54% 94%,transparent 94%);font-weight:630;display:inline-block;transition:color .2s}
+#arrival.confirmed{background:linear-gradient(transparent 54%,#c3e8ce 54% 94%,transparent 94%);color:#08583a}
+.tear{border-top:1px dashed #98a8a1;margin:12px 0 16px}
+.footnote{font-size:13px;color:#53645e;text-align:center}
+.send{grid-area:send;align-self:start}
+.fee,.tip{font-size:14px;color:var(--dim);text-wrap:pretty}
+.fee a,.help p a,#credit-note a{display:inline;color:var(--ok);text-decoration:underline;text-underline-offset:4px}
+.actions{margin:15px 0 10px}
+.actions a,.actions button{max-width:100%;flex:1 1 auto;flex-wrap:wrap}
+.tip{text-align:center;font-size:13px}
+#invite,#credit-note{line-height:1.65;text-wrap:pretty;margin:0 0 9px}
+#invite:has(+ #credit-note){margin-bottom:0}
+#invite a,#remove,#credit-note a{min-height:36px;color:var(--ok);margin-right:5px}
+#invite a{font-weight:650}
+#remove,#credit-note a{margin-left:5px}
+#credit-note{padding-bottom:9px;border-bottom:1px solid var(--hair)}
+.help{border-top:1px solid var(--hair)}
+.help details{margin:0;padding:0;border-bottom:1px solid var(--hair)}
+.help summary{color:var(--ink);width:100%;font-size:16px;display:flex;align-items:center;justify-content:space-between;list-style:none;min-height:59px}
+.help summary::-webkit-details-marker{display:none}
+.help summary::after{content:"＋";font-size:20px;color:var(--dim)}
+.help details[open] summary::after{content:"−"}
+.help p{color:var(--dim);padding:0 1.5em 18px 0;line-height:1.85;max-width:42em}
+footer{display:flex;gap:8px 25px;align-items:center;flex-wrap:wrap;margin:14px 0 30px;font-size:14px}
+footer a{min-height:44px}
+footer a:hover{color:var(--ok)}
+footer a:last-child{margin-left:auto}
+#toast{z-index:4}
+#close{min-width:44px;min-height:44px}
+@media(prefers-color-scheme:dark){
+ .desk{background:radial-gradient(ellipse at 94% 0,#325d53,transparent 73%),linear-gradient(140deg,#203f38,#182e2a)}
+ .ticket{background:#e8e7df}
+}
+@media(prefers-reduced-motion:no-preference){
+ .extra-line:not([hidden]),#arrival.confirmed{animation:reveal .21s ease-out}
+ @keyframes reveal{from{opacity:.26;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(max-width:900px){
+ .exercise{column-gap:32px}.desk{padding-inline:8%}.ticket{padding-inline:7%}
+}
+@media(max-width:760px){
+ header,main{width:min(90%,520px)}
+ header{height:auto;min-height:62px;gap:8px;padding:5px 0;flex-wrap:wrap}
+ header nav{gap:16px;font-size:14px}header nav a{flex:auto}header nav button{font-size:14px}
+ .exercise{grid-template-columns:minmax(0,1fr);grid-template-areas:"question" "example" "send";padding:28px 0 24px;gap:17px}
+ h1{font-size:clamp(32px,8vw,42px)}
+ .sub{margin:6px 0 18px;font-size:16px}
+ #source{font-size:16px;line-height:1.62}#source p+p{margin-top:7px}
+ #amend{margin:3px 0 -9px}
+ .desk{padding:20px 7% 16px;border-radius:18px}
+ .ticket{padding:14px 7% 11px;transform:rotate(-1deg)}
+ .ticket::before{width:63px;height:17px}
+ .ticket-head{padding:1px 0 7px;border-width:1px}
+ .ticket h2{font-size:19px}.ticket table{font-size:15px}
+ .ticket th,.ticket td{padding:5px 0}
+ .ticket thead th{font-size:12px;padding:6px 0}
+ .tear{margin:5px 0 7px}
+ .footnote{font-size:12px}
+ .fee{font-size:13px}.actions{margin:10px 0 7px}
+ footer{font-size:13px;gap:4px 16px}
+}
+@media(max-width:350px){
+ header nav{gap:12px}header nav button,header nav a{font-size:13px}
+ .exercise{padding:18px 0;gap:14px}
+ .actions a,.actions button{font-size:15px;gap:3px;min-height:46px}
+ .ticket{padding-inline:6%}.ticket table{font-size:14px}
+ .help summary{font-size:15px;min-height:52px}
+}
+@media print{
+ .ticket{transform:none;box-shadow:none}.desk{padding:0}
+ .actions,nav,#amend,footer,#toast,.help{display:none}
+}

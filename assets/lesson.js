@@ -19,9 +19,14 @@
     success.classList.add('on');
     hideTimer=setTimeout(()=>success.classList.remove('on'),2600);
   }
-  async function copy(text,ok) {
-    try { await navigator.clipboard.writeText(text);alertUser(ok);return true }
+  async function copy(text,ok,isCurrent) {
+    try {
+      await navigator.clipboard.writeText(text);
+      if(isCurrent && !isCurrent()){alertUser('题目已变，请重新复制');return false}
+      alertUser(ok);return true;
+    }
     catch {
+      if(isCurrent && !isCurrent()){alertUser('题目已变，请重新复制');return false}
       const d=$('#manual');
       const field=d.querySelector('textarea');
       field.value=text;
@@ -235,15 +240,60 @@
     }
     clearCurrent();
     syncInvitation();
+    if(page==='start')$('.fee a').focus({preventScroll:true});
     alertUser(remembered?'本标签页已去除该邀请':'已去除本页邀请');
   };
   const share=$('[data-share]');
   share.hidden=['cost','turns','cache'].includes(page)&&$('#app').hidden;
   share.onclick=()=>{
-    const url=new URL(['river','jinling','ledger','retime','cost','qinhuai','caption','paper','turns','audit','cache'].includes(page)?page+'.html':routes[messages.indexOf(page)],shareRoot);
+    const url=new URL(['river','jinling','ledger','retime','cost','qinhuai','caption','paper','turns','audit','cache','start'].includes(page)?page+'.html':routes[messages.indexOf(page)],shareRoot);
     url.searchParams.set('src','share');
-    copy(url.href,code?'普通分享，不含邀请':page==='paper'?'已复制链接，不含题字':['jinling','qinhuai'].includes(page)?'已复制短片链接':['cost','turns','cache'].includes(page)?'只分享工具，不含用量':page==='ledger'?'分享链接不含你的表格':'已复制练习链接');
+    copy(url.href,code?'普通分享，不含邀请':page==='start'?'已复制原题链接':page==='paper'?'已复制链接，不含题字':['jinling','qinhuai'].includes(page)?'已复制短片链接':['cost','turns','cache'].includes(page)?'只分享工具，不含用量':page==='ledger'?'分享链接不含你的表格':'已复制练习链接');
   };
+  if(page==='start'){
+    const change=$('#amend'), act=$('#copy'), update=$('#update'), arrival=$('#arrival');
+    let revision=0;
+    $('#manual').addEventListener('close',()=>{
+      const field=$('#manual textarea');
+      const opener=field.value.startsWith(shareRoot)?share:act;
+      field.value='';
+      opener.focus({preventScroll:true});
+    });
+    const reset=()=>{
+      act.textContent='复制题目';
+      act.classList.add('primary');
+      $('#try').classList.remove('primary');
+    };
+    change.onclick=()=>{
+      const expanded=update.hidden;
+      revision++;
+      if(success.textContent.includes('已复制'))success.classList.remove('on');
+      change.setAttribute('aria-pressed',String(expanded));
+      change.firstElementChild.textContent=expanded?'−':'＋';
+      $('#amend-label').textContent=expanded?'撤回补充':'补一句';
+      update.hidden=!expanded;
+      arrival.textContent=expanded?'后天':'待确认';
+      arrival.classList.toggle('confirmed',expanded);
+      reset();
+    };
+    act.onclick=async()=>{
+      if(act.disabled)return;
+      const version=revision;
+      const text=Array.from($('#source').children).filter(p=>!p.hidden).map(p=>p.textContent).join('\n');
+      act.disabled=true;
+      try{
+        if(await copy(text,update.hidden?'已复制原题':'已复制补充后的题目',()=>version===revision) && version===revision){
+          act.textContent='已复制';
+          act.classList.remove('primary');
+          $('#try').classList.add('primary');
+        }
+      }finally{act.disabled=false}
+    };
+    window.addEventListener('pagehide',()=>{revision++});
+    window.addEventListener('pageshow',()=>{reset();act.disabled=false});
+    change.hidden=act.hidden=false;
+    return;
+  }
   if(page==='caption'){
     const act=$('#copy');
     act.hidden=false;

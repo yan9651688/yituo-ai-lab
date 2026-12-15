@@ -2,7 +2,9 @@
 
 用 6 道能自己核对的题，试试 AI 在真实工作里容易出错的地方。题目是虚构的，模型作答保留了原文。
 
-**[打开练习册](https://yan9651688.github.io/yituo-ai-lab/?src=github)**　·　[在易拓 AI 试一题](https://www.yituohub.si/playground?utm_source=github&utm_medium=readme&utm_campaign=practice&utm_content=examples)
+**[打开练习册](https://yan9651688.github.io/yituo-ai-lab/?src=github)**　·　[第一次用易拓](https://yan9651688.github.io/yituo-ai-lab/start.html?src=github)　·　[在易拓 AI 试一题](https://www.yituohub.si/playground?utm_source=github&utm_medium=readme&utm_campaign=practice&utm_content=examples)
+
+[采购留言里的硒鼓哪天到？](https://yan9651688.github.io/yituo-ai-lab/start.html?src=github) 补一句消息，再看清单哪一行变了。清单是手工列出的参考答案，练习不调用模型。易拓网页对话无需自建密钥，发消息前请登录查看余额和单价。
 
 | 场景 | 先做一道 | 改一处，再试 | 输入与实测 |
 | --- | --- | --- | --- |

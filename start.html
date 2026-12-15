@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+  <title>易拓 AI 怎么用？网页对话不用自建密钥 · 采购单练习</title>
+  <meta name="description" content="把一条采购留言整理成表，看一眼哪件货没定送达时间。练习免登录，附易拓 AI 网页对话、计价和使用日志入口。">
+  <link rel="canonical" href="https://yan9651688.github.io/yituo-ai-lab/start.html">
+  <link rel="icon" href="img/yituo.png">
+  <meta property="og:title" content="易拓 AI · 先试一问">
+  <meta property="og:description" content="把采购留言变成一张清单。硒鼓哪天到？">
+  <meta property="og:url" content="https://yan9651688.github.io/yituo-ai-lab/start.html">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://yan9651688.github.io/yituo-ai-lab/img/start.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="采购单中打印纸和订书机已确定到货时间，硒鼓一栏还待确认。">
+  <link rel="stylesheet" href="assets/guide.css">
+  <link rel="stylesheet" href="assets/start.css">
+  <script defer src="assets/lesson.js?v=20261216-start"></script>
+</head>
+<body data-page="start">
+<header>
+  <a class="brand" href="index.html" data-internal><img src="img/yituo.png" width="32" height="32" alt="">易拓 AI</a>
+  <nav aria-label="练习与分享">
+    <a href="cost.html" data-internal>费用试算</a>
+    <button type="button" data-share hidden>分享练习</button>
+  </nav>
+</header>
+<main>
+  <section class="exercise" aria-labelledby="heading">
+    <div class="task">
+      <h1 id="heading">先试一问</h1>
+      <p class="sub">网页对话，无需自建密钥。</p>
+      <div id="source"><p id="note">打印纸 <span>20 箱，</span>周五前到。订书机 <span>15 个，</span>明天到。硒鼓也要 <span>8 个，</span>到货时间还没定。</p>
+<p class="extra-line" id="update" hidden>刚收到消息，硒鼓后天到。</p>
+<p id="request">按物品、数量、到货时间列个表。<span>没定的写“待确认”。</span></p></div>
+      <button id="amend" type="button" aria-pressed="false" aria-controls="update arrival" hidden><span aria-hidden="true">＋</span><span id="amend-label">补一句</span></button>
+    </div>
+    <div class="desk">
+      <div class="ticket">
+        <div class="ticket-head">
+          <h2 id="sheet-name">参考清单</h2>
+          <span>采购单</span>
+        </div>
+        <table aria-labelledby="sheet-name">
+          <thead><tr><th scope="col">物品</th><th scope="col">数量</th><th scope="col">到货时间</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">打印纸</th><td>20 箱</td><td>周五前</td></tr>
+            <tr><th scope="row">订书机</th><td>15 个</td><td>明天</td></tr>
+            <tr><th scope="row">硒鼓</th><td>8 个</td><td aria-live="polite" aria-atomic="true"><span id="arrival">待确认</span></td></tr>
+          </tbody>
+        </table>
+        <div class="tear" aria-hidden="true"></div>
+        <p class="footnote">虚构示例<span aria-hidden="true"> · </span>没有调用模型</p>
+      </div>
+    </div>
+    <section class="send" aria-label="在易拓试用">
+      <p class="note" id="invite" hidden>邀请人可能获奖励。<button type="button" id="remove">去除邀请</button></p>
+      <p class="fee">练习免费。发送按量计费，先<a href="https://www.yituohub.si/wallet" target="_blank" rel="noopener noreferrer">查余额</a>和<a href="https://www.yituohub.si/pricing" target="_blank" rel="noopener noreferrer">单价</a>。</p>
+      <div class="actions">
+        <button type="button" class="primary" id="copy" hidden>复制题目</button>
+        <a id="try" href="https://www.yituohub.si/playground?utm_source=lab&amp;utm_medium=workshop&amp;utm_campaign=practice&amp;utm_content=start" target="_blank" rel="noopener noreferrer">去易拓对话 <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="tip">登录后选模型，粘贴题目，发送一次。</p>
+    </section>
+  </section>
+  <section class="help" aria-label="常见问题">
+    <details>
+      <summary>余额为零？</summary>
+      <p>普通注册没有统一赠额。没有可用余额或适用订阅，先别发送。可以继续做<a data-internal href="index.html">免费练习</a>。</p>
+    </details>
+    <details>
+      <summary>没收到回复？</summary>
+      <p>先<a href="https://www.yituohub.si/usage-logs" target="_blank" rel="noopener noreferrer">查使用日志</a>，核对时间、模型和费用，避免重复发送。记录可能延迟。</p>
+    </details>
+  </section>
+  <footer>
+    <a href="audit.html" data-internal>Codex 查账</a>
+    <a href="ledger.html" data-internal>两表核对</a>
+    <a href="https://www.yituohub.si/" target="_blank" rel="noopener noreferrer">易拓官网 ↗</a>
+  </footer>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="manual" aria-label="手动复制">
+  <button type="button" id="close">关闭</button><h2>长按复制</h2>
+  <textarea rows="6" readonly aria-label="待复制内容"></textarea>
+</dialog>
+</body>
+</html>
