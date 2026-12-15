@@ -16,6 +16,13 @@
 
 [CC Switch 直连步骤](https://yan9651688.github.io/yituo-ai-lab/audit.html#setup) · [手册原文](https://github.com/farion1231/cc-switch/blob/main/docs/user-manual/zh/2-providers/2.2-switch.md) · [练习源码](assets/audit.js)
 
+两次都算出 **0.028**，该删哪一笔？一份表把同一笔消费导出了两遍，另一份表有两笔同秒同价的不同消费。运行 [Python 示例](examples/request_cost.py) 看区别，附 [9 个测试](examples/test_request_cost.py)。仅用模拟数据，无需密钥。
+
+```sh
+python3 -B examples/request_cost.py
+python3 -B -m unittest discover -s examples -p test_request_cost.py
+```
+
 ## [费用试算](https://yan9651688.github.io/yituo-ai-lab/cost.html?src=github)
 
 [多轮用量](https://yan9651688.github.io/yituo-ai-lab/turns.html?src=github) · 改十条独立文案，每次都发回全部问答，会多传多少 token？拖动条数，看末轮输入中的三部分和累计预估。仅模拟无缓存、固定长度的普通文本，实际以账单为准。
